@@ -7,6 +7,23 @@
  "idx": 0,
  "items": [
   {
+   "type": "Link",
+   "label": "Tableau du centre",
+   "link_type": "Page",
+   "icon": "layout-dashboard",
+   "child": 0,
+   "indent": 0,
+   "collapsible": 1,
+   "keep_closed": 0,
+   "show_arrow": 0,
+   "hidden": 0,
+   "added": 0,
+   "is_default_module": 0,
+   "open_in_new_tab": 0,
+   "link_to": "tableau-centre",
+   "idx": 1
+  },
+  {
    "type": "Section Break",
    "label": "Clients",
    "icon": "building-2",
@@ -20,7 +37,7 @@
    "is_default_module": 0,
    "open_in_new_tab": 0,
    "link_type": "DocType",
-   "idx": 1
+   "idx": 2
   },
   {
    "type": "Link",
@@ -37,7 +54,7 @@
    "is_default_module": 0,
    "open_in_new_tab": 0,
    "link_to": "Client Udshed",
-   "idx": 2
+   "idx": 3
   },
   {
    "type": "Link",
@@ -54,7 +71,7 @@
    "is_default_module": 0,
    "open_in_new_tab": 0,
    "link_to": "Site Client",
-   "idx": 3
+   "idx": 4
   },
   {
    "type": "Section Break",
@@ -70,7 +87,7 @@
    "is_default_module": 0,
    "open_in_new_tab": 0,
    "link_type": "DocType",
-   "idx": 4
+   "idx": 5
   },
   {
    "type": "Link",
@@ -87,7 +104,7 @@
    "is_default_module": 0,
    "open_in_new_tab": 0,
    "link_to": "Licence Client",
-   "idx": 5
+   "idx": 6
   },
   {
    "type": "Section Break",
@@ -103,7 +120,7 @@
    "is_default_module": 0,
    "open_in_new_tab": 0,
    "link_type": "DocType",
-   "idx": 6
+   "idx": 7
   },
   {
    "type": "Link",
@@ -120,10 +137,10 @@
    "is_default_module": 0,
    "open_in_new_tab": 0,
    "link_to": "Releve Indicateurs",
-   "idx": 7
+   "idx": 8
   }
  ],
- "modified": "2026-12-18 12:00:00.000000",
+ "modified": "2026-12-18 23:30:00.000000",
  "modified_by": "Administrator",
  "module": "Udshed Admin",
  "name": "Centre Udshed",

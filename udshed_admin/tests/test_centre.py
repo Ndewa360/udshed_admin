@@ -149,6 +149,29 @@ class TestCentre(IntegrationTestCase):
 		self.site.save()
 		self.assertNotIn("--centre", procedure(self.site.name))
 
+	# ------------------------------------------------------------ tableau
+	def test_tableau(self):
+		from udshed_admin import tableau
+
+		def ligne():
+			return next(l for l in tableau.donnees()["lignes"] if l["site"] == self.site.name)
+
+		self.assertEqual(ligne()["alertes"], ["sans licence", "jamais relevé"])
+		self.emettre(echeance=add_days(today(), 30))
+		l = ligne()
+		self.assertEqual(l["alertes"], ["échéance dans 30 j", "jamais relevé"])
+		self.assertTrue(l["muet"])
+		resume = tableau.donnees()["resume"]
+		self.assertGreaterEqual(resume["a_renouveler"], 1)
+		self.assertGreaterEqual(resume["muets"], 1)
+
+		frappe.get_doc({"doctype": "Releve Indicateurs", "site": self.site.name, "releve_le": frappe.utils.now_datetime(),
+						"etudiants": 321}).insert(ignore_permissions=True)
+		self.site.db_set("dernier_releve", frappe.utils.now_datetime())
+		self.emettre(echeance=add_months(today(), 12))
+		l = ligne()
+		self.assertEqual((l["alertes"], l["etudiants"], l["muet"]), ([], 321, False))
+
 	# ------------------------------------------------------------ relevés
 	def test_releve(self):
 		donnees = {
