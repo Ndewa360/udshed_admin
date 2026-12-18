@@ -1,0 +1,147 @@
+{
+ "actions": [],
+ "creation": "2026-12-18 12:00:00.000000",
+ "description": "Établissement client (ou prospect) d'Udshed.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "etablissement",
+  "sigle",
+  "statut",
+  "col_1",
+  "pays",
+  "ville",
+  "section_contact",
+  "contact_nom",
+  "contact_fonction",
+  "col_2",
+  "contact_email",
+  "contact_telephone",
+  "section_notes",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "etablissement",
+   "fieldtype": "Data",
+   "label": "Établissement",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "sigle",
+   "fieldtype": "Data",
+   "label": "Sigle",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "statut",
+   "fieldtype": "Select",
+   "label": "Statut",
+   "options": "Prospect\nActif\nSuspendu\nRésilié",
+   "default": "Prospect",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "col_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pays",
+   "fieldtype": "Data",
+   "label": "Pays",
+   "default": "Cameroun",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "ville",
+   "fieldtype": "Data",
+   "label": "Ville"
+  },
+  {
+   "fieldname": "section_contact",
+   "fieldtype": "Section Break",
+   "label": "Contact principal"
+  },
+  {
+   "fieldname": "contact_nom",
+   "fieldtype": "Data",
+   "label": "Nom"
+  },
+  {
+   "fieldname": "contact_fonction",
+   "fieldtype": "Data",
+   "label": "Fonction"
+  },
+  {
+   "fieldname": "col_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contact_email",
+   "fieldtype": "Data",
+   "label": "E-mail",
+   "options": "Email"
+  },
+  {
+   "fieldname": "contact_telephone",
+   "fieldtype": "Data",
+   "label": "Téléphone",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "section_notes",
+   "fieldtype": "Section Break",
+   "label": "Notes",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text Editor",
+   "label": "Notes"
+  }
+ ],
+ "grid_page_length": 50,
+ "links": [],
+ "modified": "2026-12-18 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Udshed Admin",
+ "name": "Client Udshed",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Administrateur Udshed",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Commercial Udshed",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "write": 1,
+   "create": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "field:etablissement",
+ "naming_rule": "By fieldname",
+ "title_field": "etablissement",
+ "search_fields": "sigle,ville",
+ "show_title_field_in_link": 0
+}

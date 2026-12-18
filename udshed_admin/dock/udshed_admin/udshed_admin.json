@@ -1,0 +1,23 @@
+{
+ "app": "udshed_admin",
+ "creation": "2026-12-18 12:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "shield-check",
+   "link_to": "Centre Udshed",
+   "link_type": "Sidebar",
+   "title": "Centre Udshed"
+  }
+ ],
+ "modified": "2026-12-18 12:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "udshed_admin",
+ "owner": "Administrator",
+ "standard": 1,
+ "user": ""
+}

@@ -1,0 +1,161 @@
+{
+ "actions": [],
+ "creation": "2026-12-18 12:00:00.000000",
+ "description": "Indicateurs agrégés relevés sur un site client (aucune donnée nominative).",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "site",
+  "client",
+  "releve_le",
+  "version",
+  "statut_licence",
+  "modules",
+  "col_1",
+  "annee_academique",
+  "etudiants",
+  "inscriptions",
+  "enseignants",
+  "comptes_actifs",
+  "comptes_connectes_30_jours",
+  "derniere_connexion",
+  "section_brut",
+  "donnees"
+ ],
+ "fields": [
+  {
+   "fieldname": "site",
+   "fieldtype": "Link",
+   "label": "Site",
+   "options": "Site Client",
+   "reqd": 1,
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "client",
+   "fieldtype": "Link",
+   "label": "Client",
+   "options": "Client Udshed",
+   "read_only": 1,
+   "fetch_from": "site.client",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "releve_le",
+   "fieldtype": "Datetime",
+   "label": "Relevé le",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "version",
+   "fieldtype": "Data",
+   "label": "Version d'Udshed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "statut_licence",
+   "fieldtype": "Data",
+   "label": "Statut de la licence",
+   "read_only": 1
+  },
+  {
+   "fieldname": "modules",
+   "fieldtype": "Data",
+   "label": "Modules actifs",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "annee_academique",
+   "fieldtype": "Data",
+   "label": "Année académique",
+   "read_only": 1
+  },
+  {
+   "fieldname": "etudiants",
+   "fieldtype": "Int",
+   "label": "Étudiants",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "inscriptions",
+   "fieldtype": "Int",
+   "label": "Inscriptions de l'année",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "enseignants",
+   "fieldtype": "Int",
+   "label": "Enseignants",
+   "read_only": 1
+  },
+  {
+   "fieldname": "comptes_actifs",
+   "fieldtype": "Int",
+   "label": "Comptes actifs",
+   "read_only": 1
+  },
+  {
+   "fieldname": "comptes_connectes_30_jours",
+   "fieldtype": "Int",
+   "label": "Connectés sur 30 jours",
+   "read_only": 1
+  },
+  {
+   "fieldname": "derniere_connexion",
+   "fieldtype": "Datetime",
+   "label": "Dernière connexion",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_brut",
+   "fieldtype": "Section Break",
+   "label": "Réponse complète",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "donnees",
+   "fieldtype": "Code",
+   "label": "Données",
+   "options": "JSON",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "links": [],
+ "modified": "2026-12-18 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Udshed Admin",
+ "name": "Releve Indicateurs",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Administrateur Udshed",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "delete": 1
+  },
+  {
+   "role": "Commercial Udshed",
+   "read": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "hash",
+ "in_create": 1
+}

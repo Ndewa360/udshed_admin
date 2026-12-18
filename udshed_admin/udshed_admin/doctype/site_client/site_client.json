@@ -1,0 +1,163 @@
+{
+ "actions": [],
+ "creation": "2026-12-18 12:00:00.000000",
+ "description": "Site Udshed d'un client : domaines, hébergement, licence active et dernier relevé.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "client",
+  "domaine",
+  "autres_domaines",
+  "col_1",
+  "site_frappe",
+  "url",
+  "hebergement",
+  "connexion",
+  "section_suivi",
+  "licence_active",
+  "echeance",
+  "version_udshed",
+  "col_2",
+  "dernier_releve",
+  "derniere_erreur"
+ ],
+ "fields": [
+  {
+   "fieldname": "client",
+   "fieldtype": "Link",
+   "label": "Client",
+   "options": "Client Udshed",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "domaine",
+   "fieldtype": "Data",
+   "label": "Domaine principal",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "description": "Exemple : scolarite.univ-x.cm. Fixé à la création."
+  },
+  {
+   "fieldname": "autres_domaines",
+   "fieldtype": "Small Text",
+   "label": "Autres domaines",
+   "description": "Un par ligne (domaine propre, sous-domaine Udshed, `*.univ-x.cm`). Repris dans la prochaine licence."
+  },
+  {
+   "fieldname": "col_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "site_frappe",
+   "fieldtype": "Data",
+   "label": "Nom du site Frappe",
+   "description": "Nom du dossier du site sur son serveur (par défaut : le domaine principal)."
+  },
+  {
+   "fieldname": "url",
+   "fieldtype": "Data",
+   "label": "Adresse du site",
+   "description": "Par défaut : https://domaine principal."
+  },
+  {
+   "fieldname": "hebergement",
+   "fieldtype": "Select",
+   "label": "Hébergement",
+   "options": "Chez nous\nChez le client",
+   "default": "Chez nous",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "connexion",
+   "fieldtype": "Select",
+   "label": "Connexion",
+   "options": "En ligne\nHors ligne",
+   "default": "En ligne",
+   "in_standard_filter": 1,
+   "description": "Hors ligne : la licence se transmet à la main et les indicateurs ne sont pas relevés."
+  },
+  {
+   "fieldname": "section_suivi",
+   "fieldtype": "Section Break",
+   "label": "Suivi"
+  },
+  {
+   "fieldname": "licence_active",
+   "fieldtype": "Link",
+   "label": "Licence active",
+   "options": "Licence Client",
+   "read_only": 1
+  },
+  {
+   "fieldname": "echeance",
+   "fieldtype": "Date",
+   "label": "Échéance",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "version_udshed",
+   "fieldtype": "Data",
+   "label": "Version d'Udshed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "dernier_releve",
+   "fieldtype": "Datetime",
+   "label": "Dernier relevé",
+   "read_only": 1
+  },
+  {
+   "fieldname": "derniere_erreur",
+   "fieldtype": "Small Text",
+   "label": "Dernière erreur de contact",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "links": [],
+ "modified": "2026-12-18 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Udshed Admin",
+ "name": "Site Client",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Administrateur Udshed",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Commercial Udshed",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "write": 1,
+   "create": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "field:domaine",
+ "naming_rule": "By fieldname",
+ "title_field": "domaine"
+}

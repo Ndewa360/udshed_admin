@@ -1,0 +1,232 @@
+{
+ "actions": [],
+ "creation": "2026-12-18 12:00:00.000000",
+ "description": "Licence émise pour un site client. Une licence émise ne change plus : renouveler en émet une nouvelle.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "site",
+  "client",
+  "type_cle",
+  "col_1",
+  "echeance",
+  "sans_filigrane",
+  "section_modules",
+  "module_admission",
+  "module_planning",
+  "module_finances",
+  "col_modules",
+  "module_stages",
+  "module_partenariats",
+  "module_pilotage",
+  "section_cle",
+  "numero",
+  "statut",
+  "emise_le",
+  "col_2",
+  "remplacee_par",
+  "livree_le",
+  "domaines",
+  "section_texte",
+  "cle"
+ ],
+ "fields": [
+  {
+   "fieldname": "site",
+   "fieldtype": "Link",
+   "label": "Site",
+   "options": "Site Client",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "client",
+   "fieldtype": "Link",
+   "label": "Client",
+   "options": "Client Udshed",
+   "read_only": 1,
+   "fetch_from": "site.client",
+   "in_standard_filter": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "type_cle",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "production\ndeveloppement",
+   "default": "production",
+   "set_only_once": 1,
+   "description": "Développement : sites *.localhost seulement, signée avec la clé de l'équipe."
+  },
+  {
+   "fieldname": "col_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "echeance",
+   "fieldtype": "Date",
+   "label": "Échéance",
+   "set_only_once": 1,
+   "in_list_view": 1,
+   "description": "Vide : licence illimitée."
+  },
+  {
+   "fieldname": "sans_filigrane",
+   "fieldtype": "Check",
+   "label": "Sans la marque Udshed sur les documents",
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "section_modules",
+   "fieldtype": "Section Break",
+   "label": "Modules",
+   "description": "Le socle académique est toujours inclus. Partenariats et Pilotage exigent le Planning."
+  },
+  {
+   "fieldname": "module_admission",
+   "fieldtype": "Check",
+   "label": "Admission",
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "module_planning",
+   "fieldtype": "Check",
+   "label": "Planning",
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "module_finances",
+   "fieldtype": "Check",
+   "label": "Finances",
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "col_modules",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "module_stages",
+   "fieldtype": "Check",
+   "label": "Stages",
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "module_partenariats",
+   "fieldtype": "Check",
+   "label": "Partenariats",
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "module_pilotage",
+   "fieldtype": "Check",
+   "label": "Pilotage",
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "section_cle",
+   "fieldtype": "Section Break",
+   "label": "Clé"
+  },
+  {
+   "fieldname": "numero",
+   "fieldtype": "Data",
+   "label": "Numéro",
+   "read_only": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "statut",
+   "fieldtype": "Select",
+   "label": "Statut",
+   "options": "Active\nRemplacée\nRévoquée",
+   "default": "Active",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "emise_le",
+   "fieldtype": "Date",
+   "label": "Émise le",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "col_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "remplacee_par",
+   "fieldtype": "Link",
+   "label": "Remplacée par",
+   "options": "Licence Client",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "livree_le",
+   "fieldtype": "Datetime",
+   "label": "Livrée au site le",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "domaines",
+   "fieldtype": "Small Text",
+   "label": "Domaines",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_texte",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "cle",
+   "fieldtype": "Long Text",
+   "label": "Clé à installer",
+   "read_only": 1,
+   "description": "À coller dans l'écran « Licence Udshed » du site client, ou : bench --site NOM_DU_SITE udshed-licence-installer \"CLÉ\" (bouton « Copier la clé »).",
+   "no_copy": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "links": [],
+ "modified": "2026-12-18 23:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Udshed Admin",
+ "name": "Licence Client",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Administrateur Udshed",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Commercial Udshed",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "field:numero",
+ "naming_rule": "By fieldname"
+}

@@ -1,0 +1,12 @@
+Udshed Admin — Licence propriétaire
+
+Copyright (c) 2026 Cédric Nguendap Bedjama (Ndewa360). Tous droits réservés.
+
+Ce logiciel et sa documentation sont la propriété de leur auteur. Sans autorisation écrite préalable,
+il est interdit de les copier, modifier, distribuer, vendre, louer ou mettre à disposition de tiers, en
+tout ou partie. Il est destiné au seul site d'administration du propriétaire d'Udshed et n'est jamais
+livré aux établissements clients.
+
+Les bibliothèques tierces utilisées (dont le framework Frappe) restent soumises à leurs propres licences.
+
+Contact : contact@ndewa-360.com
