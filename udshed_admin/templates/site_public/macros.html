@@ -1,0 +1,205 @@
+{#- Éléments réutilisables du site public d'Udshed. -#}
+
+{%- set ICONES = {
+	"candidature": '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/>',
+	"inscription": '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M14 10h4M14 14h4M5.5 17c.7-1.6 2-2.5 3.5-2.5s2.8.9 3.5 2.5"/>',
+	"grille": '<path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18"/>',
+	"planning": '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h3M13 14h3M8 18h3"/>',
+	"notes": '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+	"resultats": '<path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/>',
+	"acte": '<path d="M7 3h10l4 4v14H7z"/><path d="M17 3v4h4M10 12h7M10 16h5"/><circle cx="4.5" cy="17.5" r="2.5"/><path d="M3.5 20l-1 2.5M5.5 20l1 2.5"/>',
+	"finances": '<rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/>',
+	"stage": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+	"partenariat": '<path d="M8 12l3 3 5-5"/><path d="M2 12l4-4 3 1 3-3 3 1 3-1 4 4-4 4-3-1-3 3-3-1-3 1z"/>',
+	"pilotage": '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+	"etudiant": '<path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>',
+	"enseignant": '<circle cx="12" cy="7" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+	"direction": '<path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/>',
+	"bouclier": '<path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="M9 12l2 2 4-4"/>',
+	"cle": '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',
+	"serveur": '<rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/>',
+	"nuage": '<path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 7.9z"/>',
+	"hors_ligne": '<path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2.2-1.6M2 8.8a15 15 0 0 1 4.2-2.7M22 8.8A15 15 0 0 0 10.7 5M12 20h.01"/>',
+	"verrou": '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+	"historique": '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',
+	"qr": '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/>',
+	"email": '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/>',
+	"telephone": '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+	"lieu": '<path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
+	"horloge": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+	"cloche": '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/>',
+	"mobile": '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
+	"livre": '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h6"/>',
+	"jury": '<path d="M12 3v18M5 8l-3 7a4 4 0 0 0 6 0zM19 8l-3 7a4 4 0 0 0 6 0zM5 8h14M8 21h8"/>',
+	"import": '<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/>',
+	"engrenage": '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+	"equipe": '<circle cx="9" cy="8" r="3.5"/><path d="M2 20c.8-3.5 3.6-5.5 7-5.5s6.2 2 7 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.5c2.4.3 4.2 2 5 4.5"/>',
+} -%}
+
+{% macro icone(nom, classe="") -%}
+<div class="sp-icone {{ classe }}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{ ICONES[nom] }}</svg></div>
+{%- endmacro %}
+
+{% macro tete_page(surtitre, titre, chapo, fil) -%}
+<section class="sp-tete-page">
+	<div class="sp-wrap">
+		<nav class="sp-fil" aria-label="Fil d'Ariane"><ol>
+			{%- for nom, url in fil %}<li>{% if not loop.last %}<a href="{{ url }}">{{ nom }}</a>{% else %}<span aria-current="page">{{ nom }}</span>{% endif %}</li>{% endfor -%}
+		</ol></nav>
+		<span class="sp-surtitre">{{ surtitre }}</span>
+		<h1>{{ titre }}</h1>
+		{% if chapo %}<p class="chapo">{{ chapo }}</p>{% endif %}
+	</div>
+</section>
+{%- endmacro %}
+
+{% macro appel(titre="Voyez Udshed avec vos propres filières", texte="Une démonstration en visioconférence, centrée sur votre organisation : facultés, grilles, calendrier, examens. Sans engagement.") -%}
+<section class="sp-section serre">
+	<div class="sp-wrap">
+		<div class="sp-appel sp-apparait">
+			<div>
+				<h2>{{ titre }}</h2>
+				<p>{{ texte }}</p>
+			</div>
+			<div class="sp-actions">
+				<a class="sp-btn sp-btn-primaire" href="/demo">Demander une démo</a>
+				<a class="sp-btn sp-btn-clair" href="/contact">Poser une question</a>
+			</div>
+		</div>
+	</div>
+</section>
+{%- endmacro %}
+
+{% macro figure(fichier, alt, legende=None, largeur=1600, hauteur=1000, eager=False) -%}
+<figure class="sp-figure">
+	<img src="/assets/udshed_admin/images/site/{{ fichier }}" alt="{{ alt }}" width="{{ largeur }}" height="{{ hauteur }}"{% if eager %} fetchpriority="high"{% else %} loading="lazy" decoding="async"{% endif %}>
+	{% if legende %}<figcaption>{{ legende }}</figcaption>{% endif %}
+</figure>
+{%- endmacro %}
+
+{#- Formulaire de démo ou de contact. mode : "demo" ou "contact". -#}
+{% macro formulaire(mode, site, page_origine) -%}
+<div class="sp-formulaire" id="formulaire">
+	<form novalidate data-mode="{{ mode }}" data-page="{{ page_origine }}">
+		{% if mode == "contact" %}
+		<div class="sp-champ plein" style="margin-bottom:18px">
+			<fieldset class="sp-choix" aria-label="Objet de votre message">
+				<legend class="sp-cache">Objet</legend>
+				{% for t, libelle in [("Question", "Une question"), ("Devis", "Un devis"), ("Partenariat", "Un partenariat"), ("Assistance", "De l'assistance")] %}
+				<label><input type="radio" name="type_demande" value="{{ t }}"{% if loop.first %} checked{% endif %}> {{ libelle }}</label>
+				{% endfor %}
+			</fieldset>
+		</div>
+		{% else %}
+		<input type="hidden" name="type_demande" value="Démonstration">
+		{% endif %}
+		<div class="sp-champs">
+			<div class="sp-champ"><label for="f-nom">Nom et prénom</label><input id="f-nom" name="nom" autocomplete="name" required maxlength="140"></div>
+			<div class="sp-champ"><label for="f-email">E-mail professionnel</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="180"></div>
+			<div class="sp-champ"><label for="f-etab">Établissement{% if mode == "contact" %} <span class="opt">(facultatif)</span>{% endif %}</label><input id="f-etab" name="etablissement" autocomplete="organization" {% if mode == "demo" %}required {% endif %}maxlength="180"></div>
+			<div class="sp-champ"><label for="f-fonction">Fonction <span class="opt">(facultatif)</span></label><input id="f-fonction" name="fonction" autocomplete="organization-title" maxlength="140" placeholder="Ex. : doyen, directeur des études"></div>
+			<div class="sp-champ"><label for="f-tel">Téléphone <span class="opt">(facultatif)</span></label><input id="f-tel" name="telephone" type="tel" autocomplete="tel" maxlength="40" placeholder="+237 …"></div>
+			<div class="sp-champ"><label for="f-pays">Pays <span class="opt">(facultatif)</span></label><input id="f-pays" name="pays" autocomplete="country-name" maxlength="80"></div>
+			{% if mode == "demo" %}
+			<div class="sp-champ"><label for="f-effectif">Nombre d'étudiants</label>
+				<select id="f-effectif" name="effectif">
+					<option value="">Choisir…</option>
+					<option>Moins de 500</option><option>De 500 à 2 000</option><option>De 2 000 à 10 000</option><option>Plus de 10 000</option>
+				</select>
+			</div>
+			<div class="sp-champ"><label for="f-heberg">Hébergement envisagé</label>
+				<select id="f-heberg" name="hebergement">
+					<option value="">À définir</option>
+					<option>Hébergé par Ndewa360</option><option>Sur nos propres serveurs</option>
+				</select>
+			</div>
+			<div class="sp-champ plein">
+				<fieldset class="sp-choix">
+					<legend style="font-size:.88rem;font-weight:600;color:var(--sp-encre);margin-bottom:8px">Modules qui vous intéressent <span class="opt" style="font-weight:400;color:var(--sp-doux)">(le socle académique est toujours inclus)</span></legend>
+					{% for m in ["Admission", "Planning", "Finances", "Stages", "Partenariats", "Pilotage"] %}
+					<label><input type="checkbox" name="modules" value="{{ m }}"> {{ m }}</label>
+					{% endfor %}
+				</fieldset>
+			</div>
+			{% endif %}
+			<div class="sp-champ plein"><label for="f-message">{% if mode == "demo" %}Votre contexte <span class="opt">(facultatif)</span>{% else %}Votre message{% endif %}</label>
+				<textarea id="f-message" name="message" rows="5" maxlength="4000" {% if mode == "contact" %}required {% endif %}placeholder="{% if mode == 'demo' %}Nombre de facultés, cycles (Licence, Master…), outils actuels, échéances…{% else %}Comment pouvons-nous vous aider ?{% endif %}"></textarea></div>
+		</div>
+		<div class="sp-piege" aria-hidden="true"><label for="f-site">Site web</label><input id="f-site" name="site_web" tabindex="-1" autocomplete="off"></div>
+		<label class="sp-consentement"><input type="checkbox" name="consentement" value="1" required>
+			<span>J'accepte que ces informations soient utilisées par {{ site.raison_sociale }} pour répondre à ma demande. <a href="/politique-de-confidentialite">Politique de confidentialité</a></span>
+		</label>
+		<button class="sp-btn sp-btn-bleu" type="submit" style="width:100%">{% if mode == "demo" %}Demander ma démonstration{% else %}Envoyer mon message{% endif %}</button>
+		<div class="sp-retour" role="alert" aria-live="assertive"></div>
+	</form>
+	<div class="sp-merci" role="status" aria-live="polite" tabindex="-1">
+		{{ icone("candidature", "vert") }}
+		<h3>Merci, votre demande est bien partie</h3>
+		<p style="color:var(--sp-doux)">Un accusé de réception vient de vous être envoyé. Nous revenons vers vous rapidement, en général sous un jour ouvré.</p>
+		<p style="color:var(--sp-doux);font-size:.9rem">Référence : <strong class="sp-reference"></strong></p>
+	</div>
+</div>
+{%- endmacro %}
+
+{% macro script_formulaire(site) -%}
+<script>
+(function () {
+	const bloc = document.getElementById("formulaire");
+	if (!bloc) return;
+	const form = bloc.querySelector("form");
+	const retour = form.querySelector(".sp-retour");
+	const bouton = form.querySelector("button[type=submit]");
+	const secours = {{ ("L'envoi n'a pas abouti. Écrivez-nous directement à " ~ site.email_public ~ ".") | tojson }};
+	const erreur = (texte, champ) => {
+		retour.textContent = texte; retour.className = "sp-retour ko";
+		form.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
+		if (champ) { champ.setAttribute("aria-invalid", "true"); champ.focus(); }
+	};
+	form.addEventListener("submit", async (e) => {
+		e.preventDefault();
+		const f = new FormData(form);
+		const donnees = Object.fromEntries(f.entries());
+		donnees.modules = f.getAll("modules").join(",");
+		donnees.page_origine = form.dataset.page;
+		for (const nom of ["nom", "email", "etablissement", "message"]) {
+			const champ = form.elements[nom];
+			if (champ && champ.required && !String(donnees[nom] || "").trim()) return erreur("Merci de compléter ce champ : " + champ.labels[0].innerText.replace(/\(.*\)/, "").trim() + ".", champ);
+		}
+		if (!form.elements.email.checkValidity()) return erreur("Cette adresse e-mail n'est pas valide.", form.elements.email);
+		if (!donnees.consentement) return erreur("Merci de cocher la case d'accord pour que nous puissions vous répondre.", form.elements.consentement);
+		bouton.disabled = true; retour.className = "sp-retour"; retour.textContent = "";
+		try {
+			const r = await fetch("/api/method/udshed_admin.site_public.envoyer_demande", {
+				method: "POST",
+				headers: { "Content-Type": "application/json", "Accept": "application/json", "X-Frappe-CSRF-Token": (window.frappe && frappe.csrf_token) || "" },
+				body: JSON.stringify(donnees),
+			});
+			if (r.status === 429) throw new Error("Trop de demandes envoyées depuis cette connexion. Réessayez dans une heure ou écrivez-nous par e-mail.");
+			const json = await r.json().catch(() => ({}));
+			if (!r.ok) {
+				let message = secours;
+				try { message = JSON.parse(JSON.parse(json._server_messages)[0]).message || message; } catch (err) { /* message par défaut */ }
+				throw new Error(message);
+			}
+			bloc.querySelector(".sp-reference").textContent = (json.message && json.message.reference) || "";
+			bloc.classList.add("envoye");
+			bloc.querySelector(".sp-merci").focus();
+			bloc.scrollIntoView({ behavior: "smooth", block: "center" });
+		} catch (err) {
+			erreur(err.message || secours);
+		} finally {
+			bouton.disabled = false;
+		}
+	});
+})();
+</script>
+{%- endmacro %}
+
+{#- Ligne d'une liste d'informations légales : rien n'est affiché si la valeur est vide. -#}
+{% macro ligne(libelle, valeur) -%}
+{%- if valeur %}<dt>{{ libelle }}</dt><dd>{{ valeur }}</dd>{% endif -%}
+{%- endmacro %}
+
+{% macro maj(site) -%}
+{%- if site.date_mise_a_jour %}<p class="maj">Dernière mise à jour : {{ frappe.utils.formatdate(site.date_mise_a_jour, "d MMMM yyyy") }}</p>{% endif -%}
+{%- endmacro %}

@@ -1,0 +1,46 @@
+{% extends "templates/site_public/base.html" %}
+{% import "templates/site_public/macros.html" as m %}
+
+{% block donnees_structurees %},
+			{
+				"@type": "FAQPage",
+				"@id": "{{ canonical_url }}#faq",
+				"mainEntity": [
+					{%- for groupe, questions in faq %}{% set dernier_groupe = loop.last %}
+					{%- for q, r in questions %}
+					{"@type": "Question", "name": {{ q | tojson }}, "acceptedAnswer": {"@type": "Answer", "text": {{ r | tojson }}}}{{ "," if not (dernier_groupe and loop.last) }}
+					{%- endfor %}
+					{%- endfor %}
+				]
+			}
+{%- endblock %}
+
+{% block content %}
+<main id="contenu">
+{{ m.tete_page("Questions fréquentes", "Tout ce qu'on nous demande sur Udshed", "Fonctionnement, hébergement, licence, accompagnement : les réponses aux questions les plus fréquentes des établissements.", fil) }}
+
+<nav class="sp-sommaire" aria-label="Thèmes des questions">
+	<div class="sp-wrap">
+		{% for groupe, questions in faq %}<a href="#theme-{{ loop.index }}">{{ groupe }}</a>{% endfor %}
+	</div>
+</nav>
+
+<section class="sp-section serre">
+	<div class="sp-wrap">
+		<div class="sp-faq">
+			{% for groupe, questions in faq %}
+			<h2 class="groupe sp-ancre" id="theme-{{ loop.index }}">{{ groupe }}</h2>
+			{% for q, r in questions %}
+			<details>
+				<summary>{{ q }}</summary>
+				<div class="reponse"><p>{{ r }}</p></div>
+			</details>
+			{% endfor %}
+			{% endfor %}
+		</div>
+	</div>
+</section>
+
+{{ m.appel("Votre question n'y figure pas ?", "Écrivez-nous ou demandez une démonstration : nous répondons en général sous un jour ouvré.") }}
+</main>
+{% endblock %}

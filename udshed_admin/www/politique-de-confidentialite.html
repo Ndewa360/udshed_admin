@@ -1,0 +1,72 @@
+{% extends "templates/site_public/base.html" %}
+{% import "templates/site_public/macros.html" as m %}
+
+{% block content %}
+<main id="contenu">
+{{ m.tete_page("Informations légales", "Politique de confidentialité", "Comment nous traitons les informations que vous nous transmettez par ce site.", fil) }}
+
+<article class="sp-legal">
+	{{ m.maj(site) }}
+
+	<nav class="sp-sommaire-legal" aria-label="Sommaire">
+		<strong>Sommaire</strong>
+		<ol>
+			<li><a href="#perimetre">Périmètre</a></li>
+			<li><a href="#responsable">Responsable du traitement</a></li>
+			<li><a href="#donnees">Données collectées</a></li>
+			<li><a href="#finalites">Utilisation des données</a></li>
+			<li><a href="#destinataires">Destinataires</a></li>
+			<li><a href="#conservation">Durée de conservation</a></li>
+			<li><a href="#cookies">Cookies</a></li>
+			<li><a href="#securite">Sécurité</a></li>
+			<li><a href="#droits">Vos droits</a></li>
+		</ol>
+	</nav>
+
+	<h2 id="perimetre">1. Périmètre</h2>
+	<p>Cette politique concerne le présent site de présentation d'Udshed et ses formulaires de démonstration et de contact.</p>
+	<p>Elle ne concerne pas les données des étudiants, enseignants et personnels gérées <em>dans</em> le logiciel Udshed par chaque établissement : pour celles-ci, l'établissement est responsable de ses traitements, et les engagements de {{ site.raison_sociale }} figurent dans le contrat de licence qui les lie.</p>
+
+	<h2 id="responsable">2. Responsable du traitement</h2>
+	<dl>
+		{{ m.ligne("Responsable", site.raison_sociale) }}
+		{{ m.ligne("Siège", site.siege) }}
+		{{ m.ligne("Contact pour vos données", site.email_donnees) }}
+	</dl>
+
+	<h2 id="donnees">3. Données collectées</h2>
+	<p>Nous ne collectons que les informations que vous saisissez dans nos formulaires :</p>
+	<ul>
+		<li>vos nom et prénom, votre adresse e-mail, et le cas échéant votre téléphone et votre fonction ;</li>
+		<li>le nom de votre établissement, votre pays, l'effectif, l'hébergement envisagé et les modules qui vous intéressent ;</li>
+		<li>le contenu de votre message.</li>
+	</ul>
+	<p>Pour protéger le service contre les abus, notre serveur utilise aussi, de façon temporaire, l'adresse IP à l'origine de chaque envoi afin de limiter le nombre de demandes ; la date de la demande est conservée avec celle-ci.</p>
+
+	<h2 id="finalites">4. Utilisation des données</h2>
+	<p>Ces informations servent uniquement à :</p>
+	<ul>
+		<li>répondre à votre demande et organiser une démonstration ;</li>
+		<li>vous adresser une proposition si vous en faites la demande ;</li>
+		<li>assurer le suivi de la relation avec votre établissement.</li>
+	</ul>
+	<p>Elles sont traitées sur la base de votre accord, donné en cochant la case prévue dans le formulaire. Elles ne sont ni vendues, ni louées, ni utilisées pour de la publicité de tiers.</p>
+
+	<h2 id="destinataires">5. Destinataires</h2>
+	<p>Vos informations sont destinées aux seules équipes de {{ site.raison_sociale }} chargées de vous répondre. Elles transitent par nos prestataires techniques (hébergement du site, envoi des e-mails), qui n'agissent que sur nos instructions.</p>
+
+	<h2 id="conservation">6. Durée de conservation</h2>
+	<p>Les demandes reçues sont conservées au plus {{ site.conservation_mois }} mois après notre dernier échange, puis supprimées, sauf si une relation contractuelle s'est engagée entre-temps.</p>
+
+	<h2 id="cookies">7. Cookies</h2>
+	<p>Ce site ne dépose aucun cookie publicitaire ni de mesure d'audience. Seuls des cookies techniques, indispensables au fonctionnement du serveur et à la sécurité des formulaires, peuvent être utilisés ; ils ne servent pas à vous suivre.</p>
+
+	<h2 id="securite">8. Sécurité</h2>
+	<p>Les échanges avec ce site sont chiffrés. L'accès aux demandes reçues est limité aux personnes habilitées, dont les comptes sont protégés par mot de passe.</p>
+
+	<h2 id="droits">9. Vos droits</h2>
+	<p>Vous pouvez à tout moment demander à accéder à vos informations, à les faire corriger ou supprimer, ou vous opposer à leur utilisation, dans les conditions prévues par la réglementation applicable en matière de protection des données personnelles.</p>
+	<p>Écrivez-nous à <a href="mailto:{{ site.email_donnees }}">{{ site.email_donnees }}</a> en précisant l'adresse e-mail utilisée dans votre demande. Nous vous répondons dans les meilleurs délais.</p>
+</article>
+</main>
+{% endblock %}

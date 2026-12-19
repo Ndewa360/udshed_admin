@@ -1,0 +1,55 @@
+{% extends "templates/site_public/base.html" %}
+{% import "templates/site_public/macros.html" as m %}
+
+{% block donnees_structurees %},
+			{
+				"@type": "ContactPage",
+				"@id": "{{ canonical_url }}#page",
+				"url": "{{ canonical_url }}",
+				"name": {{ title | tojson }},
+				"inLanguage": "fr",
+				"about": {"@id": "{{ frappe.utils.get_url('/') }}#organisation"}
+			}
+{%- endblock %}
+
+{% block content %}
+<main id="contenu">
+{{ m.tete_page("Contact", "Parlons de votre établissement", "Une question sur Udshed, un devis, un partenariat ou une demande d'assistance : écrivez-nous, nous répondons en général sous un jour ouvré.", fil) }}
+
+<section class="sp-section serre">
+	<div class="sp-wrap">
+		<div class="sp-formulaire-zone">
+			<div class="sp-carte-contact">
+				<h2 style="font-size:1.4rem">Nos coordonnées</h2>
+				<ul class="sp-coordonnees">
+					<li>{{ m.icone("email") }}<div><small>E-mail</small><a href="mailto:{{ site.email_public }}">{{ site.email_public }}</a></div></li>
+					{% if site.telephone %}<li>{{ m.icone("telephone") }}<div><small>Téléphone</small><a href="{{ site.telephone_lien }}">{{ site.telephone }}</a></div></li>{% endif %}
+					{% if site.whatsapp_lien %}<li>{{ m.icone("mobile") }}<div><small>WhatsApp</small><a href="{{ site.whatsapp_lien }}" rel="noopener" target="_blank">{{ site.whatsapp }}</a></div></li>{% endif %}
+					{% if site.adresse or site.ville_pays %}<li>{{ m.icone("lieu") }}<div><small>Adresse</small><strong>{{ site.adresse or "" }}{% if site.adresse and site.ville_pays %}<br>{% endif %}{{ site.ville_pays or "" }}</strong></div></li>{% endif %}
+					{% if site.horaires %}<li>{{ m.icone("horloge") }}<div><small>Horaires</small><strong>{{ site.horaires }}</strong></div></li>{% endif %}
+				</ul>
+				{% if site.reseaux %}
+				<div class="sp-reseaux" style="margin-top:20px">
+					{% for nom, lien in site.reseaux %}<a href="{{ lien }}" rel="noopener" target="_blank" style="color:#fff">{{ nom }}</a>{% endfor %}
+				</div>
+				{% endif %}
+				<p style="margin:28px 0 0;font-size:.92rem">Vous souhaitez voir Udshed en action ?<br><a href="/demo" style="color:#ffd29b;font-weight:600">Demandez plutôt une démonstration →</a></p>
+			</div>
+			{{ m.formulaire("contact", site, "/contact") }}
+		</div>
+	</div>
+</section>
+
+<section class="sp-section ciel serre">
+	<div class="sp-wrap">
+		<div class="sp-grille c3">
+			<div class="sp-carte">{{ m.icone("livre") }}<h3>Questions fréquentes</h3><p>Licence, hébergement, LMD, mise en place : la réponse y est peut-être déjà.</p><a href="/faq">Consulter la FAQ →</a></div>
+			<div class="sp-carte">{{ m.icone("finances", "orange") }}<h3>Offres</h3><p>Le socle, les modules et les options d'hébergement.</p><a href="/offres">Voir les offres →</a></div>
+			<div class="sp-carte">{{ m.icone("bouclier", "vert") }}<h3>Sécurité</h3><p>Droits, traçabilité, mode hors ligne et hébergement de vos données.</p><a href="/securite">En savoir plus →</a></div>
+		</div>
+	</div>
+</section>
+</main>
+{% endblock %}
+
+{% block script_page %}{{ m.script_formulaire(site) }}{% endblock %}

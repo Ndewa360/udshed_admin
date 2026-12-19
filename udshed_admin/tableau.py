@@ -55,6 +55,7 @@ def donnees():
 			"sans_licence": sum(1 for l in lignes if not l["licence"]),
 			"muets": sum(1 for l in lignes if l["muet"]),
 			"etudiants": sum(l.get("etudiants") or 0 for l in lignes),
+			"demandes": frappe.db.count("Demande Contact", {"statut": "Nouvelle"}),
 		},
 		"lignes": lignes,
 		"jours_echeance": JOURS_ECHEANCE,

@@ -1,0 +1,41 @@
+{% extends "templates/site_public/base.html" %}
+{% import "templates/site_public/macros.html" as m %}
+
+{% block content %}
+<main id="contenu">
+{{ m.tete_page("Informations légales", "Conditions d'utilisation du site", "Les règles d'utilisation du présent site de présentation d'Udshed.", fil) }}
+
+<article class="sp-legal">
+	{{ m.maj(site) }}
+
+	<h2 id="objet">1. Objet</h2>
+	<p>Les présentes conditions encadrent l'utilisation du site de présentation d'Udshed, édité par {{ site.raison_sociale }}. En naviguant sur ce site, vous les acceptez.</p>
+	<p>Elles ne régissent pas l'utilisation du logiciel Udshed par les établissements : celle-ci relève du contrat de licence conclu entre {{ site.raison_sociale }} et chaque établissement.</p>
+
+	<h2 id="acces">2. Accès au site</h2>
+	<p>Le site est accessible gratuitement. Nous faisons notre possible pour qu'il reste disponible, mais son accès peut être interrompu, notamment pour maintenance, sans que cela n'ouvre droit à indemnité.</p>
+
+	<h2 id="contenu">3. Informations publiées</h2>
+	<p>Les informations de ce site présentent le logiciel Udshed de manière générale. Elles n'ont pas de valeur contractuelle : seules les propositions écrites et le contrat de licence engagent {{ site.raison_sociale }}. Les fonctionnalités disponibles dépendent des modules souscrits et peuvent évoluer d'une version à l'autre.</p>
+	<p>Les captures d'écran sont des illustrations réalisées avec des données fictives.</p>
+
+	<h2 id="formulaires">4. Utilisation des formulaires</h2>
+	<p>Les formulaires de démonstration et de contact sont réservés aux demandes sincères. Il est interdit de les utiliser pour envoyer des messages publicitaires, automatisés, trompeurs ou contraires à la loi. Le nombre d'envois est limité pour prévenir les abus.</p>
+
+	<h2 id="propriete">5. Propriété intellectuelle</h2>
+	<p>Les contenus de ce site (textes, visuels, logos, marque Udshed) sont protégés. Toute reproduction ou réutilisation sans autorisation écrite préalable de {{ site.raison_sociale }} est interdite.</p>
+
+	<h2 id="responsabilite">6. Responsabilité</h2>
+	<p>{{ site.raison_sociale }} ne saurait être tenue responsable d'un dommage résultant d'une utilisation du site non conforme aux présentes conditions, d'une interruption de service, ou du contenu de sites tiers vers lesquels des liens renvoient.</p>
+
+	<h2 id="donnees">7. Données personnelles</h2>
+	<p>Le traitement des informations transmises par ce site est décrit dans la <a href="/politique-de-confidentialite">politique de confidentialité</a>.</p>
+
+	<h2 id="modification">8. Modification</h2>
+	<p>Ces conditions peuvent être mises à jour à tout moment. La version applicable est celle publiée sur cette page au moment de votre visite.</p>
+
+	<h2 id="contact">9. Contact</h2>
+	<p>Pour toute question : <a href="mailto:{{ site.email_public }}">{{ site.email_public }}</a> ou notre <a href="/contact">formulaire de contact</a>.</p>
+</article>
+</main>
+{% endblock %}

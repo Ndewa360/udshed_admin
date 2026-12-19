@@ -1,0 +1,301 @@
+{
+ "actions": [],
+ "creation": "2026-12-19 10:00:00.000000",
+ "description": "Réglages du site public d'Udshed : contact, informations légales et référencement.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_contact",
+  "email_reception",
+  "accuse_reception",
+  "col_c1",
+  "email_public",
+  "telephone",
+  "whatsapp",
+  "section_adresse",
+  "adresse",
+  "col_c2",
+  "ville_pays",
+  "horaires",
+  "section_reseaux",
+  "linkedin",
+  "facebook",
+  "col_c3",
+  "x_twitter",
+  "youtube",
+  "tab_legal",
+  "raison_sociale",
+  "forme_juridique",
+  "capital_social",
+  "rccm",
+  "niu",
+  "col_l1",
+  "siege",
+  "responsable_publication",
+  "date_mise_a_jour",
+  "section_hebergeur",
+  "hebergeur_nom",
+  "hebergeur_adresse",
+  "col_l2",
+  "hebergeur_contact",
+  "section_donnees",
+  "email_donnees",
+  "col_l3",
+  "conservation_mois",
+  "tab_seo",
+  "google_site_verification",
+  "bing_site_verification"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_contact",
+   "fieldtype": "Tab Break",
+   "label": "Contact"
+  },
+  {
+   "fieldname": "email_reception",
+   "fieldtype": "Data",
+   "label": "Adresse de réception des formulaires",
+   "options": "Email",
+   "reqd": 1,
+   "default": "contact@ndewa-360.com",
+   "description": "Les demandes de démo, de devis et les messages du site y sont envoyés (et enregistrés dans « Demandes reçues »)."
+  },
+  {
+   "fieldname": "accuse_reception",
+   "fieldtype": "Check",
+   "label": "Envoyer un accusé de réception au demandeur",
+   "default": "1"
+  },
+  {
+   "fieldname": "col_c1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "email_public",
+   "fieldtype": "Data",
+   "label": "Adresse affichée sur le site",
+   "options": "Email",
+   "default": "contact@ndewa-360.com"
+  },
+  {
+   "fieldname": "telephone",
+   "fieldtype": "Data",
+   "label": "Téléphone",
+   "options": "Phone",
+   "description": "Laissez vide tant que l'information n'est pas connue : la ligne n'apparaît pas sur le site."
+  },
+  {
+   "fieldname": "whatsapp",
+   "fieldtype": "Data",
+   "label": "WhatsApp",
+   "options": "Phone",
+   "description": "Numéro au format international (+237…)."
+  },
+  {
+   "fieldname": "section_adresse",
+   "fieldtype": "Section Break",
+   "label": "Adresse"
+  },
+  {
+   "fieldname": "adresse",
+   "fieldtype": "Small Text",
+   "label": "Adresse",
+   "description": "Laissez vide tant que l'information n'est pas connue : la ligne n'apparaît pas sur le site."
+  },
+  {
+   "fieldname": "col_c2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ville_pays",
+   "fieldtype": "Data",
+   "label": "Ville et pays",
+   "description": "Exemple : Douala, Cameroun."
+  },
+  {
+   "fieldname": "horaires",
+   "fieldtype": "Data",
+   "label": "Horaires",
+   "description": "Exemple : du lundi au vendredi, de 8 h à 17 h."
+  },
+  {
+   "fieldname": "section_reseaux",
+   "fieldtype": "Section Break",
+   "label": "Réseaux sociaux"
+  },
+  {
+   "fieldname": "linkedin",
+   "fieldtype": "Data",
+   "label": "LinkedIn",
+   "options": "URL"
+  },
+  {
+   "fieldname": "facebook",
+   "fieldtype": "Data",
+   "label": "Facebook",
+   "options": "URL"
+  },
+  {
+   "fieldname": "col_c3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "x_twitter",
+   "fieldtype": "Data",
+   "label": "X (Twitter)",
+   "options": "URL"
+  },
+  {
+   "fieldname": "youtube",
+   "fieldtype": "Data",
+   "label": "YouTube",
+   "options": "URL"
+  },
+  {
+   "fieldname": "tab_legal",
+   "fieldtype": "Tab Break",
+   "label": "Informations légales"
+  },
+  {
+   "fieldname": "raison_sociale",
+   "fieldtype": "Data",
+   "label": "Raison sociale",
+   "default": "Ndewa360",
+   "reqd": 1
+  },
+  {
+   "fieldname": "forme_juridique",
+   "fieldtype": "Data",
+   "label": "Forme juridique",
+   "description": "Laissez vide tant que l'information n'est pas connue : la ligne n'apparaît pas sur le site."
+  },
+  {
+   "fieldname": "capital_social",
+   "fieldtype": "Data",
+   "label": "Capital social",
+   "description": "Laissez vide tant que l'information n'est pas connue : la ligne n'apparaît pas sur le site."
+  },
+  {
+   "fieldname": "rccm",
+   "fieldtype": "Data",
+   "label": "RCCM",
+   "description": "Laissez vide tant que l'information n'est pas connue : la ligne n'apparaît pas sur le site."
+  },
+  {
+   "fieldname": "niu",
+   "fieldtype": "Data",
+   "label": "NIU (numéro d'identifiant unique)",
+   "description": "Laissez vide tant que l'information n'est pas connue : la ligne n'apparaît pas sur le site."
+  },
+  {
+   "fieldname": "col_l1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "siege",
+   "fieldtype": "Small Text",
+   "label": "Adresse du siège",
+   "description": "Laissez vide tant que l'information n'est pas connue : la ligne n'apparaît pas sur le site."
+  },
+  {
+   "fieldname": "responsable_publication",
+   "fieldtype": "Data",
+   "label": "Responsable de la publication",
+   "description": "Laissez vide tant que l'information n'est pas connue : la ligne n'apparaît pas sur le site."
+  },
+  {
+   "fieldname": "date_mise_a_jour",
+   "fieldtype": "Date",
+   "label": "Dernière mise à jour des pages légales"
+  },
+  {
+   "fieldname": "section_hebergeur",
+   "fieldtype": "Section Break",
+   "label": "Hébergeur du site"
+  },
+  {
+   "fieldname": "hebergeur_nom",
+   "fieldtype": "Data",
+   "label": "Nom",
+   "description": "Laissez vide tant que l'information n'est pas connue : la ligne n'apparaît pas sur le site."
+  },
+  {
+   "fieldname": "hebergeur_adresse",
+   "fieldtype": "Small Text",
+   "label": "Adresse"
+  },
+  {
+   "fieldname": "col_l2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "hebergeur_contact",
+   "fieldtype": "Data",
+   "label": "Contact (site web ou téléphone)"
+  },
+  {
+   "fieldname": "section_donnees",
+   "fieldtype": "Section Break",
+   "label": "Données personnelles"
+  },
+  {
+   "fieldname": "email_donnees",
+   "fieldtype": "Data",
+   "label": "Contact pour les données personnelles",
+   "options": "Email",
+   "description": "Vide : l'adresse affichée sur le site."
+  },
+  {
+   "fieldname": "col_l3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "conservation_mois",
+   "fieldtype": "Int",
+   "label": "Conservation des demandes (mois)",
+   "default": "36"
+  },
+  {
+   "fieldname": "tab_seo",
+   "fieldtype": "Tab Break",
+   "label": "Référencement"
+  },
+  {
+   "fieldname": "google_site_verification",
+   "fieldtype": "Data",
+   "label": "Google Search Console : code de vérification",
+   "description": "Contenu de la balise « google-site-verification » (sans la balise)."
+  },
+  {
+   "fieldname": "bing_site_verification",
+   "fieldtype": "Data",
+   "label": "Bing Webmaster : code de vérification"
+  }
+ ],
+ "grid_page_length": 50,
+ "links": [],
+ "modified": "2026-12-19 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Udshed Admin",
+ "name": "Site Public",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Administrateur Udshed",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Commercial Udshed",
+   "read": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "issingle": 1
+}

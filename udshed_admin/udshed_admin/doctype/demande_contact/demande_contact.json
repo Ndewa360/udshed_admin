@@ -1,0 +1,209 @@
+{
+ "actions": [],
+ "creation": "2026-12-19 10:00:00.000000",
+ "description": "Demande reçue par le formulaire de démo ou de contact du site public.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "type_demande",
+  "statut",
+  "col_0",
+  "client",
+  "page_origine",
+  "section_contact",
+  "nom",
+  "fonction",
+  "email",
+  "telephone",
+  "col_1",
+  "etablissement",
+  "pays",
+  "effectif",
+  "hebergement",
+  "section_besoin",
+  "modules",
+  "message",
+  "section_suivi",
+  "consentement",
+  "envoyee",
+  "col_2",
+  "erreur_envoi",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "type_demande",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "Démonstration\nDevis\nQuestion\nPartenariat\nAssistance",
+   "default": "Démonstration",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "statut",
+   "fieldtype": "Select",
+   "label": "Statut",
+   "options": "Nouvelle\nEn cours\nTraitée\nIndésirable",
+   "default": "Nouvelle",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "col_0",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "client",
+   "fieldtype": "Link",
+   "label": "Client ou prospect",
+   "options": "Client Udshed"
+  },
+  {
+   "fieldname": "page_origine",
+   "fieldtype": "Data",
+   "label": "Page d'origine",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_contact",
+   "fieldtype": "Section Break",
+   "label": "Demandeur"
+  },
+  {
+   "fieldname": "nom",
+   "fieldtype": "Data",
+   "label": "Nom et prénom",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "fonction",
+   "fieldtype": "Data",
+   "label": "Fonction"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "E-mail",
+   "options": "Email",
+   "reqd": 1
+  },
+  {
+   "fieldname": "telephone",
+   "fieldtype": "Data",
+   "label": "Téléphone"
+  },
+  {
+   "fieldname": "col_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "etablissement",
+   "fieldtype": "Data",
+   "label": "Établissement",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "pays",
+   "fieldtype": "Data",
+   "label": "Pays"
+  },
+  {
+   "fieldname": "effectif",
+   "fieldtype": "Data",
+   "label": "Nombre d'étudiants"
+  },
+  {
+   "fieldname": "hebergement",
+   "fieldtype": "Data",
+   "label": "Hébergement souhaité"
+  },
+  {
+   "fieldname": "section_besoin",
+   "fieldtype": "Section Break",
+   "label": "Besoin"
+  },
+  {
+   "fieldname": "modules",
+   "fieldtype": "Small Text",
+   "label": "Modules qui l'intéressent"
+  },
+  {
+   "fieldname": "message",
+   "fieldtype": "Text",
+   "label": "Message"
+  },
+  {
+   "fieldname": "section_suivi",
+   "fieldtype": "Section Break",
+   "label": "Suivi",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "consentement",
+   "fieldtype": "Check",
+   "label": "Accepte d'être recontacté",
+   "read_only": 1
+  },
+  {
+   "fieldname": "envoyee",
+   "fieldtype": "Check",
+   "label": "Transmise par e-mail",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "erreur_envoi",
+   "fieldtype": "Small Text",
+   "label": "Erreur d'envoi",
+   "read_only": 1
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text",
+   "label": "Notes internes"
+  }
+ ],
+ "grid_page_length": 50,
+ "links": [],
+ "modified": "2026-12-19 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Udshed Admin",
+ "name": "Demande Contact",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Administrateur Udshed",
+   "read": 1,
+   "write": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "email": 1
+  },
+  {
+   "role": "Commercial Udshed",
+   "read": 1,
+   "write": 1,
+   "report": 1,
+   "export": 1,
+   "email": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "DEM-.YYYY.-.#####",
+ "naming_rule": "Expression (old style)",
+ "title_field": "nom",
+ "in_create": 1,
+ "search_fields": "etablissement,email",
+ "email_append_to": 0
+}

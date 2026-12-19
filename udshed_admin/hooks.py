@@ -86,7 +86,7 @@ scheduler_events = {
 # ----------
 
 # application home page (will override Website Settings)
-# home_page = "login"
+home_page = "index"
 
 # website user home page (by Role)
 # role_home_page = {
@@ -115,7 +115,7 @@ scheduler_events = {
 # ------------
 
 # before_install = "udshed_admin.install.before_install"
-# after_install = "udshed_admin.install.after_install"
+after_install = "udshed_admin.install.after_install"
 
 # Uninstallation
 # ------------

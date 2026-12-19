@@ -1,0 +1,103 @@
+{% extends "templates/site_public/base.html" %}
+{% import "templates/site_public/macros.html" as m %}
+
+{% block content %}
+<main id="contenu">
+{{ m.tete_page("Sécurité et hébergement", "Vos données académiques restent sous contrôle", "Notes, diplômes, paiements : ce que gère Udshed engage l'établissement. Chaque utilisateur ne voit que son périmètre, chaque modification est tracée, et vous choisissez où vivent vos données.", fil) }}
+
+<section class="sp-section">
+	<div class="sp-wrap">
+		<div class="sp-centre">
+			<span class="sp-surtitre">Accès</span>
+			<h2>Chacun voit ce qui le concerne, rien de plus</h2>
+			<p>Les droits ne sont pas seulement liés à un rôle : ils sont limités à un périmètre précis de l'établissement.</p>
+		</div>
+		<div class="sp-grille c3">
+			<div class="sp-carte">{{ m.icone("enseignant") }}<h3>Enseignants</h3><p>Ils ne saisissent que les notes des matières qui leur sont attribuées, et seulement pendant la période ouverte.</p></div>
+			<div class="sp-carte">{{ m.icone("equipe", "orange") }}<h3>Scolarité et coordination</h3><p>Les agents de scolarité travaillent sur leurs filières ; les coordonnateurs sur leurs classes.</p></div>
+			<div class="sp-carte">{{ m.icone("direction", "vert") }}<h3>Direction</h3><p>Doyens et vice-doyens accordent les dérogations et valident les corrections ; la direction académique consulte l'ensemble.</p></div>
+			<div class="sp-carte">{{ m.icone("etudiant") }}<h3>Étudiants</h3><p>Un espace personnel limité à leur propre dossier : notes publiées, documents, paiements, requêtes.</p></div>
+			<div class="sp-carte">{{ m.icone("verrou", "orange") }}<h3>Notes verrouillées</h3><p>Après validation, une note ne se modifie plus que par une correction autorisée et motivée.</p></div>
+			<div class="sp-carte">{{ m.icone("cle", "vert") }}<h3>Connexion</h3><p>Mots de passe chiffrés, politique de robustesse, limitation des tentatives et double authentification possible.</p></div>
+		</div>
+	</div>
+</section>
+
+<section class="sp-section ciel">
+	<div class="sp-wrap">
+		<div class="sp-bloc">
+			<div class="sp-bloc-texte">
+				<span class="sp-surtitre">Traçabilité</span>
+				<h2>Qui a fait quoi, et quand</h2>
+				<p>Chaque modification d'une donnée sensible laisse une trace consultable par les personnes habilitées : ancienne valeur, nouvelle valeur, auteur et date.</p>
+				<ul class="sp-coches">
+					<li><b>Historique</b> des notes, des décisions de jury et des paiements.</li>
+					<li><b>Anonymat des copies</b> : les correcteurs saisissent sur des numéros, sans voir les noms.</li>
+					<li><b>Procès-verbaux</b> de délibération générés à partir des données validées.</li>
+					<li><b>Documents vérifiables</b> : chaque relevé ou attestation porte un QR code qui renvoie vers une page de vérification.</li>
+				</ul>
+			</div>
+			{{ m.figure("vue-actes.webp", "Relevé de notes Udshed avec QR code de vérification et signature") }}
+		</div>
+	</div>
+</section>
+
+<section class="sp-section sp-ancre" id="hebergement">
+	<div class="sp-wrap">
+		<div class="sp-centre">
+			<span class="sp-surtitre">Hébergement</span>
+			<h2>Deux façons d'héberger Udshed</h2>
+		</div>
+		<div class="sp-tableau-defile">
+		<table class="sp-tableau">
+			<thead><tr><th scope="col"></th><th scope="col">Hébergé par {{ site.raison_sociale }}</th><th scope="col">Sur vos serveurs</th></tr></thead>
+			<tbody>
+				<tr><td>Infrastructure</td><td>Prise en charge par nos équipes</td><td>Vos serveurs, votre réseau</td></tr>
+				<tr><td>Lieu des données</td><td>Notre hébergement, sur une instance dédiée à votre établissement</td><td>Dans vos locaux</td></tr>
+				<tr><td>Mises à jour</td><td>Appliquées par nos soins</td><td>Livrées et installées avec vos équipes</td></tr>
+				<tr><td>Sauvegardes</td><td>Prises en charge</td><td>Sous votre responsabilité, procédure fournie</td></tr>
+				<tr><td>Accès sans internet</td><td>—</td><td class="oui">Oui, sur votre réseau local</td></tr>
+				<tr><td>Nom de domaine</td><td>Sous-domaine fourni, ou le vôtre</td><td>Le vôtre</td></tr>
+			</tbody>
+		</table>
+		</div>
+		<div class="sp-encart">Chaque établissement dispose de sa <strong>propre base de données</strong> : aucune donnée n'est partagée entre deux clients, quel que soit le mode d'hébergement.</div>
+	</div>
+</section>
+
+<section class="sp-section encre sp-ancre" id="hors-ligne">
+	<div class="sp-wrap">
+		<div class="sp-bloc">
+			<div class="sp-bloc-texte">
+				<span class="sp-surtitre">Hors ligne</span>
+				<h2>Une coupure internet n'arrête pas vos examens</h2>
+				<p style="color:#c9d4ea">Installé sur vos serveurs, Udshed fonctionne sur votre réseau local, sans dépendre d'une connexion extérieure.</p>
+				<ul class="sp-liste-num" style="color:#c9d4ea">
+					<li><strong style="color:#fff">Licence vérifiée sur place</strong>La clé de licence est signée numériquement et contrôlée par votre serveur lui-même, sans appel à l'extérieur.</li>
+					<li><strong style="color:#fff">Renouvellement simple</strong>Une nouvelle clé se colle dans l'écran de licence, ou arrive automatiquement dès que la connexion revient.</li>
+					<li><strong style="color:#fff">Rien d'autre ne sort</strong>Seuls des indicateurs globaux (effectifs, modules utilisés) peuvent nous être transmis, jamais de nom ni de note.</li>
+				</ul>
+			</div>
+			<div class="sp-grille c2">
+				<div class="sp-carte" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)">{{ m.icone("hors_ligne") }}<h3>Réseau local</h3><p style="color:#b5c3de">Saisie des notes et délibérations sans connexion extérieure.</p></div>
+				<div class="sp-carte" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)">{{ m.icone("cle", "orange") }}<h3>Clé signée</h3><p style="color:#b5c3de">Impossible à falsifier, valable pour vos seuls domaines.</p></div>
+				<div class="sp-carte" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)">{{ m.icone("serveur", "vert") }}<h3>Plusieurs serveurs</h3><p style="color:#b5c3de">Un campus, une faculté, une copie de secours : une même licence.</p></div>
+				<div class="sp-carte" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)">{{ m.icone("bouclier") }}<h3>Indicateurs agrégés</h3><p style="color:#b5c3de">Des chiffres globaux, signés, jamais de données personnelles.</p></div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="sp-section">
+	<div class="sp-wrap">
+		<div class="sp-centre">
+			<span class="sp-surtitre">Continuité</span>
+			<h2>Ce qui se passe en fin de licence</h2>
+			<p>Vos données vous appartiennent. À l'échéance, l'accès est suspendu jusqu'au renouvellement, mais rien n'est effacé : un renouvellement rétablit tout immédiatement, et un export complet reste possible si vous quittez Udshed.</p>
+		</div>
+	</div>
+</section>
+
+{{ m.appel("Des questions sur la sécurité ou l'installation ?", "Votre équipe informatique peut échanger directement avec la nôtre : architecture, prérequis serveur, sauvegardes, plan de reprise.") }}
+</main>
+{% endblock %}

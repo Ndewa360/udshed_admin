@@ -59,6 +59,7 @@ frappe.pages["tableau-centre"].on_page_load = function (wrapper) {
 				${tuile(r.a_renouveler, __("Licences à renouveler ({0} j)", [donnees.jours_echeance]), true)}
 				${tuile(r.sans_licence, __("Sites sans licence"), true)}
 				${tuile(r.muets, __("Sites sans relevé récent"), true)}
+				<a href="/desk/demande-contact?statut=Nouvelle" style="text-decoration:none;color:inherit">${tuile(r.demandes, __("Demandes à traiter"), true)}</a>
 			</div>
 			<div class="tdc-filtres">
 				<label class="mb-0"><input type="checkbox" class="tdc-alertes" ${seulement_alertes ? "checked" : ""}> ${__("Seulement les sites à surveiller")}</label>

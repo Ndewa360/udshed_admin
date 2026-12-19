@@ -1,0 +1,42 @@
+{% extends "templates/site_public/base.html" %}
+{% import "templates/site_public/macros.html" as m %}
+
+{% block content %}
+<main id="contenu">
+{{ m.tete_page("Démonstration", "Demandez une démonstration d'Udshed", "Une présentation en visioconférence, sur vos propres cas : vos facultés, vos grilles, votre calendrier d'examens. Gratuite et sans engagement.", fil) }}
+
+<section class="sp-section serre">
+	<div class="sp-wrap">
+		<div class="sp-formulaire-zone">
+			<div>
+				<h2>Comment se déroule la démonstration</h2>
+				<ol class="sp-liste-num">
+					<li><strong>Nous vous recontactons</strong>Sous un jour ouvré en général, pour comprendre votre organisation et fixer un rendez-vous.</li>
+					<li><strong>Une heure en visioconférence</strong>Nous parcourons avec vous les écrans qui vous concernent : candidature, inscription, emploi du temps, saisie des notes, délibération, actes.</li>
+					<li><strong>Vos questions, vos règles</strong>Calcul des moyennes, compensation, droits par rôle, hébergement : nous répondons sur vos cas réels.</li>
+					<li><strong>Une proposition écrite</strong>Si Udshed vous convient, vous recevez un devis selon vos effectifs et les modules retenus.</li>
+				</ol>
+				<div class="sp-encart">
+					<strong>Qui inviter ?</strong> Idéalement la direction des affaires académiques, un responsable de la scolarité et votre responsable informatique.
+				</div>
+				<ul class="sp-garanties" style="margin-top:20px">
+					<li>Sans engagement</li>
+					<li>Sur vos propres cas</li>
+					<li>Réponse sous un jour ouvré</li>
+				</ul>
+				{% if site.whatsapp_lien or site.telephone %}
+				<p style="margin-top:28px;color:var(--sp-doux)">Vous préférez échanger directement ?
+					{% if site.whatsapp_lien %}<a href="{{ site.whatsapp_lien }}" rel="noopener" target="_blank">Écrivez-nous sur WhatsApp</a>{% endif %}
+					{% if site.whatsapp_lien and site.telephone %} ou {% endif %}
+					{% if site.telephone %}appelez le <a href="{{ site.telephone_lien }}">{{ site.telephone }}</a>{% endif %}.
+				</p>
+				{% endif %}
+			</div>
+			{{ m.formulaire("demo", site, "/demo") }}
+		</div>
+	</div>
+</section>
+</main>
+{% endblock %}
+
+{% block script_page %}{{ m.script_formulaire(site) }}{% endblock %}

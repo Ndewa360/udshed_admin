@@ -1,0 +1,52 @@
+{% extends "templates/site_public/base.html" %}
+{% import "templates/site_public/macros.html" as m %}
+
+{% block content %}
+<main id="contenu">
+{{ m.tete_page("Informations légales", "Mentions légales", None, fil) }}
+
+<article class="sp-legal">
+	{{ m.maj(site) }}
+
+	<h2 id="editeur">Éditeur du site</h2>
+	<p>Le présent site, qui présente le logiciel Udshed, est édité par :</p>
+	<dl>
+		{{ m.ligne("Raison sociale", site.raison_sociale) }}
+		{{ m.ligne("Forme juridique", site.forme_juridique) }}
+		{{ m.ligne("Capital social", site.capital_social) }}
+		{{ m.ligne("Registre du commerce (RCCM)", site.rccm) }}
+		{{ m.ligne("Numéro d'identification fiscale", site.niu) }}
+		{{ m.ligne("Siège", site.siege) }}
+		{{ m.ligne("E-mail", site.email_public) }}
+		{{ m.ligne("Téléphone", site.telephone) }}
+	</dl>
+
+	{% if site.responsable_publication %}
+	<h2 id="publication">Responsable de la publication</h2>
+	<p>{{ site.responsable_publication }}</p>
+	{% endif %}
+
+	{% if site.hebergeur_nom %}
+	<h2 id="hebergeur">Hébergement du site</h2>
+	<dl>
+		{{ m.ligne("Hébergeur", site.hebergeur_nom) }}
+		{{ m.ligne("Adresse", site.hebergeur_adresse) }}
+		{{ m.ligne("Contact", site.hebergeur_contact) }}
+	</dl>
+	{% endif %}
+
+	<h2 id="propriete">Propriété intellectuelle</h2>
+	<p>Le logiciel Udshed, son nom, son logo, ainsi que les textes, visuels et éléments graphiques de ce site sont la propriété de {{ site.raison_sociale }}, sauf mention contraire. Toute reproduction, représentation ou adaptation, totale ou partielle, sans autorisation écrite préalable est interdite.</p>
+	<p>Les captures d'écran présentées sur ce site sont des illustrations réalisées avec des données fictives. Toute ressemblance avec des personnes ou des établissements existants serait fortuite.</p>
+
+	<h2 id="donnees">Données personnelles</h2>
+	<p>Les informations transmises par les formulaires de ce site sont traitées dans les conditions décrites dans notre <a href="/politique-de-confidentialite">politique de confidentialité</a>.</p>
+
+	<h2 id="liens">Liens</h2>
+	<p>Ce site peut contenir des liens vers d'autres sites. {{ site.raison_sociale }} n'exerce aucun contrôle sur leur contenu et n'en assume pas la responsabilité.</p>
+
+	<h2 id="contact">Contact</h2>
+	<p>Pour toute question relative à ce site : <a href="mailto:{{ site.email_public }}">{{ site.email_public }}</a> ou notre <a href="/contact">formulaire de contact</a>.</p>
+</article>
+</main>
+{% endblock %}
