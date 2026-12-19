@@ -40,34 +40,45 @@
 <div class="sp-icone {{ classe }}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{ ICONES[nom] }}</svg></div>
 {%- endmacro %}
 
+{% macro mots(texte, classe="") -%}
+{#- Titre révélé mot à mot (le texte reste lisible tel quel par les moteurs de recherche). -#}
+<span class="sp-mots {{ classe }}" data-anim="mots">{% for mot in texte.split(" ") %}<span class="mot"><span style="--m:{{ loop.index0 }}">{{ mot }}</span></span>{{ " " if not loop.last }}{% endfor %}</span>
+{%- endmacro %}
+
 {% macro tete_page(surtitre, titre, chapo, fil) -%}
 <section class="sp-tete-page">
+	<div class="sp-aurore" aria-hidden="true"><span></span><span></span><span></span></div>
 	<div class="sp-wrap">
 		<nav class="sp-fil" aria-label="Fil d'Ariane"><ol>
 			{%- for nom, url in fil %}<li>{% if not loop.last %}<a href="{{ url }}">{{ nom }}</a>{% else %}<span aria-current="page">{{ nom }}</span>{% endif %}</li>{% endfor -%}
 		</ol></nav>
-		<span class="sp-surtitre">{{ surtitre }}</span>
-		<h1>{{ titre }}</h1>
-		{% if chapo %}<p class="chapo">{{ chapo }}</p>{% endif %}
+		<span class="sp-surtitre" data-anim="haut">{{ surtitre }}</span>
+		<h1>{{ mots(titre) }}</h1>
+		{% if chapo %}<p class="chapo" data-anim="haut" style="--delai:250ms">{{ chapo }}</p>{% endif %}
 	</div>
 </section>
 {%- endmacro %}
 
-{% macro appel(titre="Voyez Udshed avec vos propres filières", texte="Une démonstration en visioconférence, centrée sur votre organisation : facultés, grilles, calendrier, examens. Sans engagement.") -%}
+{% macro appel(titre="Voyez Udshed avec vos filières", texte="Une démo en visio, sur vos propres cas. Gratuite et sans engagement.") -%}
 <section class="sp-section serre">
 	<div class="sp-wrap">
-		<div class="sp-appel sp-apparait">
-			<div>
-				<h2>{{ titre }}</h2>
-				<p>{{ texte }}</p>
-			</div>
+		<div class="sp-appel-final" data-anim="zoom">
+			<span class="orbe a" aria-hidden="true"></span><span class="orbe b" aria-hidden="true"></span>
+			<div class="anneaux" aria-hidden="true"><i></i><i></i><i></i></div>
+			<h2>{{ titre }}</h2>
+			<p>{{ texte }}</p>
 			<div class="sp-actions">
-				<a class="sp-btn sp-btn-primaire" href="/demo">Demander une démo</a>
-				<a class="sp-btn sp-btn-clair" href="/contact">Poser une question</a>
+				<a class="sp-btn sp-btn-primaire sp-btn-xl sp-magnetique" href="/demo">Demander ma démo <span class="fleche" aria-hidden="true">→</span></a>
+				<a class="sp-btn sp-btn-verre sp-btn-xl" href="/contact">Nous écrire</a>
 			</div>
+			<ul class="garanties"><li>Gratuit</li><li>Sans engagement</li><li>Réponse sous 24 h ouvrées</li></ul>
 		</div>
 	</div>
 </section>
+{%- endmacro %}
+
+{% macro bulle(icone_nom, couleur, titre, sous_titre, classe="", style="") -%}
+<div class="sp-bulle {{ classe }}" style="{{ style }}">{{ icone(icone_nom, couleur) }}<div><strong>{{ titre }}</strong>{{ sous_titre }}</div></div>
 {%- endmacro %}
 
 {% macro figure(fichier, alt, legende=None, largeur=1600, hauteur=1000, eager=False) -%}
@@ -202,4 +213,27 @@
 
 {% macro maj(site) -%}
 {%- if site.date_mise_a_jour %}<p class="maj">Dernière mise à jour : {{ frappe.utils.formatdate(site.date_mise_a_jour, "d MMMM yyyy") }}</p>{% endif -%}
+{%- endmacro %}
+
+{% macro svg(nom) -%}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ ICONES[nom] }}</svg>
+{%- endmacro %}
+
+{#- Bloc « fonctionnalité » : peu de texte, grand visuel qui se redresse en 3D au défilement. -#}
+{% macro bloc(id, surtitre, titre, texte, puces, image, alt, inverse=False, fond="") -%}
+<section class="sp-section sp-ancre {{ fond }}" id="{{ id }}">
+	<div class="sp-wrap">
+		<div class="sp-bloc{{ ' inverse' if inverse }}">
+			<div class="sp-bloc-texte" data-anim="{{ 'droite' if inverse else 'gauche' }}">
+				<span class="sp-surtitre">{{ surtitre }}</span>
+				<h2>{{ titre }}</h2>
+				<p>{{ texte }}</p>
+				<ul class="sp-puces">{% for p in puces %}<li>{{ p }}</li>{% endfor %}</ul>
+			</div>
+			<div class="sp-incline" data-incline="18">
+				<div class="sp-cadre-lumineux"><img src="/assets/udshed_admin/images/site/{{ image }}" alt="{{ alt }}" width="1600" height="1000" loading="lazy" decoding="async"></div>
+			</div>
+		</div>
+	</div>
+</section>
 {%- endmacro %}

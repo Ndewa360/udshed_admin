@@ -29,210 +29,201 @@
 			}
 {% endblock %}
 
+{% set VITRINE = [
+	("planning", "Planning", "vue-planning.webp", "Des emplois du temps sans conflit",
+	 "Salle, enseignant ou classe déjà pris ? Udshed refuse et propose un créneau libre.",
+	 ["Glisser-déposer", "Salles libres", "Planning PDF", "Appel en séance"],
+	 "Emploi du temps hebdomadaire d'une classe dans Udshed, avec un conflit évité et l'appel enregistré"),
+	("notes", "Notes", "vue-notes.webp", "Des moyennes justes, sans calculatrice",
+	 "Chaque enseignant saisit ses matières. Udshed calcule tout et prépare le jury.",
+	 ["Copies anonymes", "Formule par matière", "Rattrapage", "Verrou"],
+	 "Saisie des notes dans Udshed : copies anonymes, contrôle continu, examen et moyenne calculée"),
+	("acte", "Actes", "vue-actes.webp", "Des relevés impossibles à falsifier",
+	 "Chaque document porte un QR code. Un scan suffit pour le vérifier.",
+	 ["QR code", "Signature", "Libre-service"],
+	 "Relevé de notes Udshed avec QR code de vérification et page confirmant son authenticité"),
+	("etudiant", "Étudiants", "vue-etudiant.webp", "La scolarité dans leur poche",
+	 "Notes, planning, paiements et documents, sur téléphone.",
+	 ["Sans installation", "Notifications", "Réinscription en ligne"],
+	 "Espace étudiant d'Udshed sur téléphone : résultats, documents, frais et planning du jour"),
+	("candidature", "Admission", "vue-candidature.webp", "Des candidatures 100 % en ligne",
+	 "Dossier, pièces, paiement, résultat. Les admis s'inscrivent en un clic.",
+	 ["Campagnes", "Concours", "Étude de dossier"],
+	 "Formulaire de candidature en ligne Udshed et suivi des dossiers reçus"),
+	("finances", "Finances", "vue-finances.webp", "Des frais suivis au franc près",
+	 "Échéanciers, retards, moratoires et tickets de paiement.",
+	 ["Relances", "Moratoires", "Tickets"],
+	 "Suivi des paiements de scolarité dans Udshed avec un ticket de paiement"),
+	("pilotage", "Pilotage", "vue-pilotage.webp", "L'établissement en un coup d'œil",
+	 "Réussite, assiduité, heures, encaissements. Un résumé chaque lundi.",
+	 ["Tableaux de bord", "Alertes", "Exports"],
+	 "Tableau de bord de pilotage Udshed : réussite par faculté, encaissements et classes à surveiller"),
+] %}
+
 {% block content %}
 <main id="contenu">
 
-<section class="sp-heros">
+<section class="sp-heros" data-zone-3d>
+	<div class="sp-aurore" aria-hidden="true"><span></span><span></span><span></span></div>
+	<div class="sp-grille-fond" aria-hidden="true"></div>
 	<div class="sp-wrap">
 		<div>
-			<span class="sp-pastille"><b>LMD</b> Pensé pour les universités et grandes écoles d'Afrique francophone</span>
-			<h1>Le logiciel de gestion académique qui suit l'étudiant de la candidature au diplôme</h1>
-			<p class="chapo">Admissions, inscriptions, grilles d'enseignement, emplois du temps, notes, délibérations et actes officiels : Udshed réunit toute la scolarité dans un seul outil, avec des règles LMD appliquées automatiquement.</p>
-			<div class="sp-actions">
-				<a class="sp-btn sp-btn-primaire" href="/demo">Demander une démo gratuite</a>
-				<a class="sp-btn sp-btn-contour" href="/fonctionnalites">Voir les fonctionnalités</a>
+			<span class="sp-pastille" data-anim="haut"><b>LMD</b> Universités et grandes écoles</span>
+			<h1>{{ m.mots("Toute la scolarité.") }} {{ m.mots("Un seul outil.", "sp-degrade-mots") }}</h1>
+			<p class="chapo" data-anim="haut" style="--delai:350ms">De la candidature au diplôme, sans papier ni double saisie.</p>
+			<div class="sp-actions" data-anim="haut" style="--delai:500ms">
+				<a class="sp-btn sp-btn-primaire sp-btn-xl sp-magnetique" href="/demo">Demander une démo <span class="fleche" aria-hidden="true">→</span></a>
+				<a class="sp-btn sp-btn-lien" href="#vitrine">Voir en action ↓</a>
 			</div>
-			<ul class="sp-garanties">
-				<li>100 % web, sans installation sur les postes</li>
-				<li>Hébergé ou sur vos serveurs</li>
-				<li>Fonctionne même hors connexion internet</li>
+			<ul class="sp-garanties" data-anim="haut" style="--delai:650ms">
+				<li>100 % web</li>
+				<li>Hébergé ou chez vous</li>
+				<li>Même hors ligne</li>
 			</ul>
 		</div>
-		<div class="sp-heros-visuel">
-			{{ m.figure("heros.webp", "Aperçu d'Udshed : emploi du temps hebdomadaire d'une classe de Licence 2, avec la détection d'un conflit de salle et l'espace étudiant sur téléphone", None, 1600, 1100, True) }}
+		<div class="sp-scene3d" data-3d="7" data-anim="zoom" style="--delai:200ms">
+			<div class="plateau">
+				<div class="ecran" data-z style="--dz:0">
+					<img src="/assets/udshed_admin/images/site/couche-ecran.webp" width="1300" height="820" fetchpriority="high"
+						alt="Tableau de bord de la scolarité dans Udshed : effectifs par faculté, jalons du calendrier et activité récente">
+				</div>
+				<div class="telephone" data-z style="--dz:110">
+					<img class="sp-flotte lent" src="/assets/udshed_admin/images/site/couche-tel.webp" width="660" height="1360"
+						alt="Espace étudiant Udshed sur téléphone : résultats du semestre et documents">
+				</div>
+				<div class="b1" data-z style="--dz:170;left:-6%;top:6px">{{ m.bulle("planning", "vert", "Aucun conflit", "Planning vérifié", "sp-flotte") }}</div>
+				<div class="b2" data-z style="--dz:210;left:6%;bottom:96px">{{ m.bulle("qr", "", "Relevé authentique", "Vérifié par QR code", "sp-flotte vif") }}</div>
+				<div class="b3" data-z style="--dz:140;right:20%;top:-14px">{{ m.bulle("cloche", "orange", "Notes publiées", "Licence 1 · il y a 2 min", "sp-flotte lent") }}</div>
+			</div>
+		</div>
+	</div>
+	<div class="sp-indice-defile" aria-hidden="true"><span></span></div>
+</section>
+
+<div class="sp-defilant" aria-label="Ce que fait Udshed">
+	<div class="piste">
+		{%- for tour in [0, 1] %}
+		{%- for nom, c in [("Admissions", "#f08c1a"), ("Inscriptions", "#1d4fd8"), ("Grilles LMD", "#7c5cff"), ("Emplois du temps", "#12805c"), ("Notes anonymes", "#1d4fd8"), ("Délibérations", "#f08c1a"), ("Relevés vérifiables", "#12805c"), ("Frais et moratoires", "#7c5cff"), ("Stages", "#f08c1a"), ("Vacations", "#1d4fd8"), ("Tableaux de bord", "#12805c"), ("Espace étudiant", "#7c5cff")] %}
+		<span class="puce" style="--c:{{ c }}"{% if tour %} aria-hidden="true"{% endif %}><i></i>{{ nom }}</span>
+		{%- endfor %}
+		{%- endfor %}
+	</div>
+</div>
+
+<section class="sp-section serre">
+	<div class="sp-wrap">
+		<div class="sp-chiffres" data-cascade="110" data-anim-enfants="zoom">
+			<div class="sp-chiffre"><div class="valeur"><span data-compte="6">6</span></div><div class="libelle">modules à la carte</div></div>
+			<div class="sp-chiffre"><div class="valeur"><span data-compte="0">0</span></div><div class="libelle">conflit de planning</div></div>
+			<div class="sp-chiffre"><div class="valeur"><span data-compte="1">1</span> <small>scan</small></div><div class="libelle">pour vérifier un relevé</div></div>
+			<div class="sp-chiffre"><div class="valeur"><span data-compte="100">100</span><small>%</small></div><div class="libelle">web, rien à installer</div></div>
 		</div>
 	</div>
 </section>
 
-<div class="sp-wrap">
-	<div class="sp-preuves">
-		<div class="sp-preuve"><strong>Une seule base de données</strong><span>Un étudiant inscrit est rattaché aux bons cours, aux bonnes notes et aux bons frais.</span></div>
-		<div class="sp-preuve"><strong>Règles LMD intégrées</strong><span>Crédits, compensation par unité, dettes, rattrapage et jury de délibération.</span></div>
-		<div class="sp-preuve"><strong>Zéro conflit de planning</strong><span>Classe, enseignant ou salle : un créneau déjà pris est refusé.</span></div>
-		<div class="sp-preuve"><strong>Actes infalsifiables</strong><span>Relevés et attestations vérifiables en ligne grâce à leur QR code.</span></div>
+<section class="sp-section ciel sp-ancre" id="vitrine">
+	<div class="sp-wrap">
+		<div class="sp-centre" data-anim="haut">
+			<span class="sp-surtitre">Udshed en action</span>
+			<h2>Voyez plutôt.</h2>
+		</div>
+		<div class="sp-vitrine" data-duree="6500" data-anim="haut">
+			<div class="onglets" role="tablist" aria-label="Fonctionnalités">
+				{%- for cle, onglet, image, titre, texte, puces, alt in VITRINE %}
+				<button type="button" role="tab" id="onglet-{{ cle }}" aria-controls="panneau-{{ cle }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ m.svg(cle if cle != "etudiant" else "mobile") }}{{ onglet }}</button>
+				{%- endfor %}
+			</div>
+			<div class="scene">
+				{%- for cle, onglet, image, titre, texte, puces, alt in VITRINE %}
+				<div class="{{ 'actif' if loop.first }}" role="tabpanel" id="panneau-{{ cle }}" aria-labelledby="onglet-{{ cle }}">
+					<div class="texte">
+						<h3>{{ titre }}</h3>
+						<p>{{ texte }}</p>
+						<ul class="sp-puces">{% for p in puces %}<li>{{ p }}</li>{% endfor %}</ul>
+					</div>
+					<img src="/assets/udshed_admin/images/site/{{ image }}" alt="{{ alt }}" width="1600" height="1000" loading="{{ 'eager' if loop.first else 'lazy' }}" decoding="async">
+				</div>
+				{%- endfor %}
+			</div>
+		</div>
 	</div>
-</div>
+</section>
 
 <section class="sp-section" id="modules">
-	<div class="sp-wrap">
-		<div class="sp-centre">
-			<span class="sp-surtitre">Un socle et six modules</span>
-			<h2>Commencez par l'essentiel, ajoutez des modules quand vous êtes prêts</h2>
-			<p>Le socle académique couvre toute la scolarité. Les modules s'activent à la carte, selon vos besoins et votre budget, sans migration ni réinstallation.</p>
+	<div class="sp-wrap sp-orbite-zone">
+		<div data-anim="gauche">
+			<span class="sp-surtitre">À la carte</span>
+			<h2>Un socle.<br><span class="sp-degrade">Six modules.</span></h2>
+			<p style="color:var(--sp-doux);font-size:1.12rem;max-width:440px">Commencez par l'essentiel. Ajoutez le reste quand vous êtes prêts.</p>
+			<ul class="sp-puces" style="margin-bottom:28px">
+				<li>Grilles LMD</li><li>Inscriptions</li><li>Notes</li><li>Délibérations</li><li>Actes</li><li>Espaces personnels</li>
+			</ul>
+			<a class="sp-btn sp-btn-contour" href="/fonctionnalites">Tout voir <span class="fleche" aria-hidden="true">→</span></a>
 		</div>
-		<div class="sp-grille c4">
-			<article class="sp-carte sp-apparait" style="grid-column: span 2">
-				<span class="sp-etiquette socle">Toujours inclus</span>
-				{{ m.icone("grille") }}
-				<h3>Socle académique</h3>
-				<p>Facultés, filières, niveaux et classes ; grilles LMD ; étudiants et inscriptions ; saisie des notes et délibérations ; relevés, attestations et certificats ; espaces étudiant et enseignant ; notifications.</p>
-				<a class="sp-plus" href="/fonctionnalites#socle">Détail du socle</a>
-			</article>
-			<article class="sp-carte sp-apparait">
-				{{ m.icone("candidature", "orange") }}
-				<h3>Admission</h3>
-				<p>Campagnes, candidatures en ligne, concours, études de dossier et inscription des admis.</p>
-				<a class="sp-plus" href="/fonctionnalites#admission">En savoir plus</a>
-			</article>
-			<article class="sp-carte sp-apparait">
-				{{ m.icone("planning") }}
-				<h3>Planning</h3>
-				<p>Emplois du temps, salles, événements, cahier de texte et appel en séance.</p>
-				<a class="sp-plus" href="/fonctionnalites#planning">En savoir plus</a>
-			</article>
-			<article class="sp-carte sp-apparait">
-				{{ m.icone("finances", "vert") }}
-				<h3>Finances</h3>
-				<p>Frais de scolarité, échéanciers, moratoires, tickets de paiement et relances.</p>
-				<a class="sp-plus" href="/fonctionnalites#finances">En savoir plus</a>
-			</article>
-			<article class="sp-carte sp-apparait">
-				{{ m.icone("stage", "orange") }}
-				<h3>Stages</h3>
-				<p>Périodes de stage, fiches à signer, mémoires et soutenances.</p>
-				<a class="sp-plus" href="/fonctionnalites#stages">En savoir plus</a>
-			</article>
-			<article class="sp-carte sp-apparait">
-				{{ m.icone("partenariat") }}
-				<h3>Partenariats</h3>
-				<p>Vacataires, conventions, dossier enseignant et calcul des vacations.</p>
-				<a class="sp-plus" href="/fonctionnalites#partenariats">En savoir plus</a>
-			</article>
-			<article class="sp-carte sp-apparait">
-				{{ m.icone("pilotage", "vert") }}
-				<h3>Pilotage</h3>
-				<p>Tableaux de bord académiques et financiers, résumés hebdomadaires pour la direction.</p>
-				<a class="sp-plus" href="/fonctionnalites#pilotage">En savoir plus</a>
-			</article>
+		<div class="sp-orbite" data-anim="zoom" role="img" aria-label="Le socle académique d'Udshed entouré de six modules : Admission, Planning, Finances, Stages, Partenariats, Pilotage">
+			<div class="halo"></div>
+			<div class="anneau"><div class="tourne">
+				{%- for nom, c in [("Admission", "#f08c1a"), ("Planning", "#1d4fd8"), ("Finances", "#12805c"), ("Stages", "#7c5cff"), ("Partenariats", "#e2581b"), ("Pilotage", "#0e8fa8")] %}
+				<div class="satellite" style="--a:{{ loop.index0 * 60 }}deg"><span><i style="--c:{{ c }}"></i>{{ nom }}</span></div>
+				{%- endfor %}
+			</div></div>
+			<div class="noyau"><img src="/assets/udshed_admin/images/site/logo-96.png" alt="" width="96" height="96"><strong>Socle académique</strong><small>toujours inclus</small></div>
 		</div>
 	</div>
 </section>
 
 <section class="sp-section ciel">
 	<div class="sp-wrap">
-		<div class="sp-bloc">
-			<div class="sp-bloc-texte sp-apparait">
-				<span class="sp-surtitre">Emplois du temps</span>
-				<h2>Des emplois du temps justes du premier coup</h2>
-				<p>Construisez la semaine d'une classe en glissant les séances. Udshed vérifie en direct la disponibilité de la classe, de l'enseignant et de la salle, et vous propose les salles libres.</p>
-				<ul class="sp-coches">
-					<li><b>Aucun double emploi</b> : une salle, un enseignant ou une classe ne peut pas être programmé deux fois.</li>
-					<li><b>Cours communs</b> à plusieurs classes ou filières, planifiés une seule fois.</li>
-					<li><b>Événements et jours fériés</b> qui bloquent automatiquement les créneaux concernés.</li>
-					<li><b>Planning PDF</b> envoyé chaque semaine aux étudiants et aux enseignants.</li>
-				</ul>
-			</div>
-			<div class="sp-apparait">{{ m.figure("vue-planning.webp", "Emploi du temps hebdomadaire d'une classe dans Udshed, avec les cours magistraux, travaux dirigés et travaux pratiques colorés par type et les salles affectées") }}</div>
-		</div>
-
-		<div class="sp-bloc inverse">
-			<div class="sp-bloc-texte sp-apparait">
-				<span class="sp-surtitre">Notes et délibérations</span>
-				<h2>Des notes saisies une fois, des résultats calculés sans erreur</h2>
-				<p>Chaque enseignant saisit les notes de ses seules matières. Udshed applique la formule de chaque matière, calcule les moyennes d'UE, de semestre et d'année, et prépare la délibération.</p>
-				<ul class="sp-coches">
-					<li><b>Anonymat des copies</b> : codes par matière, levée de l'anonymat après correction.</li>
-					<li><b>Contrôles continus multiples</b>, TP, examen, rattrapage pour les seuls admissibles.</li>
-					<li><b>Compensation par unité, dettes et acquis</b> conservés d'une année sur l'autre.</li>
-					<li><b>Verrou après validation</b> : toute correction passe par une demande approuvée.</li>
-				</ul>
-			</div>
-			<div class="sp-apparait">{{ m.figure("vue-notes.webp", "Saisie des notes dans Udshed : tableau des copies anonymes avec contrôle continu, examen et moyenne calculée, et indicateurs de progression") }}</div>
-		</div>
-
-		<div class="sp-bloc">
-			<div class="sp-bloc-texte sp-apparait">
-				<span class="sp-surtitre">Actes officiels</span>
-				<h2>Des relevés et attestations que personne ne peut falsifier</h2>
-				<p>Relevés de notes, attestations de réussite, certificats de scolarité, cartes d'étudiant : les documents sont générés à partir de vos modèles et portent un QR code qui renvoie vers la version authentique.</p>
-				<ul class="sp-coches">
-					<li><b>Vérification publique</b> par un employeur ou une autre université, en un scan.</li>
-					<li><b>Libre-service</b> : l'étudiant télécharge son certificat ou sa carte depuis son espace.</li>
-					<li><b>Signatures</b> selon le modèle : doyen, recteur, jury de diplomation.</li>
-				</ul>
-			</div>
-			<div class="sp-apparait">{{ m.figure("vue-actes.webp", "Relevé de notes généré par Udshed avec son QR code de vérification, et page publique confirmant l'authenticité du document") }}</div>
-		</div>
-	</div>
-</section>
-
-<section class="sp-section">
-	<div class="sp-wrap">
-		<div class="sp-centre">
+		<div class="sp-centre" data-anim="haut">
 			<span class="sp-surtitre">Pour toute l'équipe</span>
-			<h2>Chacun voit ce qui le concerne, et rien de plus</h2>
-			<p>Les droits sont donnés par rôle et par périmètre : un agent de scolarité gère ses filières, un enseignant ses matières, un étudiant son propre dossier.</p>
+			<h2>Chacun son espace.</h2>
 		</div>
-		<div class="sp-grille c2">
-			<div class="sp-carte sp-profil sp-apparait">{{ m.icone("direction") }}<div><h3>Rectorat, doyens et direction académique</h3><p>Calendrier, délibérations, dérogations, signature des actes et tableaux de bord de l'établissement.</p></div></div>
-			<div class="sp-carte sp-profil sp-apparait">{{ m.icone("equipe", "orange") }}<div><h3>Scolarité et coordonnateurs</h3><p>Inscriptions, grilles et emplois du temps de leurs filières, suivi des absences et des dossiers.</p></div></div>
-			<div class="sp-carte sp-profil sp-apparait">{{ m.icone("enseignant", "vert") }}<div><h3>Enseignants</h3><p>Leur planning, la saisie des notes de leurs matières, le cahier de texte et leurs documents.</p></div></div>
-			<div class="sp-carte sp-profil sp-apparait">{{ m.icone("etudiant") }}<div><h3>Étudiants</h3><p>Planning, notes publiées, réinscription en ligne, frais, certificats et carte d'étudiant, depuis leur téléphone.</p></div></div>
-		</div>
-		<div class="sp-bloc" style="padding-bottom:0">
-			<div class="sp-bloc-texte sp-apparait">
-				<span class="sp-surtitre">Espace étudiant</span>
-				<h2>Une application dans la poche de chaque étudiant</h2>
-				<p>Sans rien installer, l'étudiant retrouve sur son téléphone son emploi du temps de la semaine, ses notes dès leur publication, ses frais et ses documents. Moins de files d'attente au service de scolarité.</p>
-				<ul class="sp-coches">
-					<li><b>Notifications</b> par e-mail quand une note est publiée ou qu'une séance est modifiée au dernier moment.</li>
-					<li><b>Réinscription en ligne</b> et suivi des pièces.</li>
-					<li><b>Documents en libre-service</b> : certificat de scolarité, carte, relevé.</li>
-				</ul>
-			</div>
-			<div class="sp-apparait">{{ m.figure("vue-etudiant.webp", "Espace étudiant d'Udshed sur téléphone : planning de la semaine, notes publiées et documents à télécharger") }}</div>
+		<div class="sp-roles" data-cascade="100">
+			<div class="sp-role"><div class="avatar" style="--c1:#2f5fe0;--c2:#0f2a5c">{{ m.svg("direction") }}</div><h3>Direction</h3><p>Pilote et signe</p></div>
+			<div class="sp-role"><div class="avatar" style="--c1:#ffb347;--c2:#e2741a">{{ m.svg("equipe") }}</div><h3>Scolarité</h3><p>Inscrit et planifie</p></div>
+			<div class="sp-role"><div class="avatar" style="--c1:#2fbf8f;--c2:#12805c">{{ m.svg("enseignant") }}</div><h3>Enseignants</h3><p>Saisissent leurs notes</p></div>
+			<div class="sp-role"><div class="avatar" style="--c1:#9b7bff;--c2:#5b3cc4">{{ m.svg("etudiant") }}</div><h3>Étudiants</h3><p>Suivent tout en ligne</p></div>
 		</div>
 	</div>
 </section>
 
 <section class="sp-section encre">
 	<div class="sp-wrap">
-		<div class="sp-centre">
+		<div class="sp-centre" data-anim="haut">
 			<span class="sp-surtitre">Mise en place</span>
-			<h2>Opérationnel pour la rentrée, accompagnés à chaque étape</h2>
-			<p style="color:#b5c3de">Nous déployons Udshed avec vos équipes, sur votre calendrier académique.</p>
+			<h2>Prêts pour la rentrée.</h2>
 		</div>
-		<div class="sp-etapes">
-			<div class="sp-etape"><h3>Démonstration</h3><p>Nous découvrons votre organisation et vous montrons Udshed sur vos propres cas.</p></div>
-			<div class="sp-etape"><h3>Paramétrage</h3><p>Facultés, filières, niveaux, calendriers, formules de notes, modèles de documents.</p></div>
-			<div class="sp-etape"><h3>Reprise des données</h3><p>Import de vos grilles, enseignants et étudiants depuis Excel, avec contrôle avant validation.</p></div>
-			<div class="sp-etape"><h3>Formation et suivi</h3><p>Formation par profil (scolarité, enseignants, direction) puis assistance au quotidien.</p></div>
+		<div class="sp-parcours" data-anim="haut">
+			<div class="pas"><h3>Démo</h3><p>Sur vos cas</p></div>
+			<div class="pas"><h3>Paramétrage</h3><p>Vos règles</p></div>
+			<div class="pas"><h3>Reprise</h3><p>Depuis Excel</p></div>
+			<div class="pas"><h3>Formation</h3><p>Par profil</p></div>
 		</div>
 	</div>
 </section>
 
 <section class="sp-section">
 	<div class="sp-wrap">
-		<div class="sp-grille c3">
-			<div class="sp-carte sp-apparait">{{ m.icone("nuage") }}<h3>Hébergé ou chez vous</h3><p>Nous hébergeons votre plateforme, ou nous l'installons sur vos propres serveurs : vos données restent là où vous le décidez.</p><a class="sp-plus" href="/offres#hebergement">Les options d'hébergement</a></div>
-			<div class="sp-carte sp-apparait">{{ m.icone("hors_ligne", "orange") }}<h3>Même sans internet</h3><p>Installé sur votre réseau, Udshed fonctionne sans connexion internet : la licence se vérifie hors ligne.</p><a class="sp-plus" href="/securite#hors-ligne">Comment ça marche</a></div>
-			<div class="sp-carte sp-apparait">{{ m.icone("bouclier", "vert") }}<h3>Données protégées</h3><p>Droits par rôle et par périmètre, historique des modifications, documents vérifiables : la confiance est intégrée.</p><a class="sp-plus" href="/securite">Sécurité et confidentialité</a></div>
+		<div class="sp-bento trois" data-cascade="110">
+			<div class="sp-tuile" data-reflet>{{ m.icone("nuage") }}<h3>Hébergé ou chez vous</h3><p>Vos données, là où vous le décidez.</p><a class="couvre" href="/offres#hebergement" aria-label="Options d'hébergement"></a><span class="va" aria-hidden="true">→</span></div>
+			<div class="sp-tuile sombre" data-reflet>{{ m.icone("hors_ligne", "orange") }}<h3>Même sans internet</h3><p>Sur votre réseau, tout continue.</p><a class="couvre" href="/securite#hors-ligne" aria-label="Fonctionnement hors ligne"></a><span class="va" aria-hidden="true">→</span></div>
+			<div class="sp-tuile" data-reflet>{{ m.icone("bouclier", "vert") }}<h3>Données protégées</h3><p>Droits par périmètre, tout est tracé.</p><a class="couvre" href="/securite" aria-label="Sécurité"></a><span class="va" aria-hidden="true">→</span></div>
 		</div>
 	</div>
 </section>
 
 <section class="sp-section ciel" id="faq">
 	<div class="sp-wrap">
-		<div class="sp-centre">
-			<span class="sp-surtitre">Questions fréquentes</span>
-			<h2>Vous vous posez sûrement ces questions</h2>
+		<div class="sp-centre" data-anim="haut">
+			<span class="sp-surtitre">Questions</span>
+			<h2>Vous vous demandez…</h2>
 		</div>
-		<div class="sp-faq">
+		<div class="sp-faq" data-cascade="70">
 			{% for q, r in faq %}
 			<details><summary>{{ q }}</summary><div class="reponse"><p>{{ r }}</p></div></details>
 			{% endfor %}
-			<p style="text-align:center;margin-top:24px"><a class="sp-btn sp-btn-contour" href="/faq">Toutes les questions</a></p>
 		</div>
+		<p style="text-align:center;margin-top:24px"><a class="sp-btn sp-btn-contour" href="/faq">Toutes les questions <span class="fleche" aria-hidden="true">→</span></a></p>
 	</div>
 </section>
 

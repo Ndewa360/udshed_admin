@@ -3,53 +3,35 @@
 
 {% block content %}
 <main id="contenu">
-{{ m.tete_page("Offres", "Une licence à la mesure de votre établissement", "Le socle académique, plus les modules dont vous avez besoin, hébergé par nos soins ou installé chez vous. Chaque proposition est établie sur devis, après une démonstration.", fil) }}
+{{ m.tete_page("Offres", "Payez pour ce que vous utilisez.", "Le socle, plus les modules choisis. Sur devis, selon votre effectif.", fil) }}
 
 <section class="sp-section">
 	<div class="sp-wrap">
-		<div class="sp-grille c3">
-			<div class="sp-offre">
+		<div class="sp-grille c3 sp-offres" data-cascade="120" data-anim-enfants="pivot">
+			<div class="sp-offre" data-reflet>
 				<span class="sp-etiquette">Pour démarrer</span>
-				<h2 style="font-size:1.4rem;margin-top:14px">Socle académique</h2>
+				<h2>Socle</h2>
 				<div class="prix">Sur devis</div>
-				<div class="prix-note">Licence annuelle selon l'effectif</div>
 				<ul class="sp-coches">
-					<li>Organisation, filières, niveaux, classes</li>
-					<li>Grilles LMD et import Excel</li>
-					<li>Inscriptions et réinscriptions en ligne</li>
-					<li>Notes, anonymat, délibérations</li>
-					<li>Relevés, attestations, certificats vérifiables</li>
-					<li>Espaces étudiant et enseignant</li>
+					<li>Grilles LMD</li><li>Inscriptions en ligne</li><li>Notes et délibérations</li><li>Actes vérifiables</li><li>Espaces personnels</li>
 				</ul>
 				<a class="sp-btn sp-btn-contour" href="/demo">Demander un devis</a>
 			</div>
-			<div class="sp-offre mise-en-avant" data-badge="Le plus demandé">
-				<span class="sp-etiquette socle">Établissement complet</span>
-				<h2 style="font-size:1.4rem;margin-top:14px">Socle + modules clés</h2>
+			<div class="sp-offre mise-en-avant" data-badge="Le plus demandé" data-reflet>
+				<span class="sp-etiquette socle">Complet</span>
+				<h2>Socle + 3 modules</h2>
 				<div class="prix">Sur devis</div>
-				<div class="prix-note">Socle, Admission, Planning et Finances</div>
 				<ul class="sp-coches">
-					<li>Tout le socle académique</li>
-					<li>Candidatures en ligne et concours</li>
-					<li>Emplois du temps sans conflit, salles, appel</li>
-					<li>Frais, échéanciers, moratoires, tickets</li>
-					<li>Notifications et relances automatiques</li>
-					<li>Formation de vos équipes</li>
+					<li>Tout le socle</li><li>Admission</li><li>Planning</li><li>Finances</li><li>Formation incluse</li>
 				</ul>
-				<a class="sp-btn sp-btn-primaire" href="/demo">Demander une démo</a>
+				<a class="sp-btn sp-btn-primaire sp-magnetique" href="/demo">Demander une démo <span class="fleche" aria-hidden="true">→</span></a>
 			</div>
-			<div class="sp-offre">
+			<div class="sp-offre" data-reflet>
 				<span class="sp-etiquette">Sur mesure</span>
-				<h2 style="font-size:1.4rem;margin-top:14px">Tous les modules</h2>
+				<h2>Tous les modules</h2>
 				<div class="prix">Sur devis</div>
-				<div class="prix-note">Universités multi-facultés</div>
 				<ul class="sp-coches">
-					<li>Les six modules, dont Stages et Partenariats</li>
-					<li>Tableaux de bord et résumés pour la direction</li>
-					<li>Plusieurs sites ou campus</li>
-					<li>Installation sur vos serveurs possible</li>
-					<li>Accompagnement renforcé</li>
-					<li>Document sans la marque Udshed, sur option</li>
+					<li>Les 6 modules</li><li>Plusieurs campus</li><li>Sur vos serveurs</li><li>Accompagnement renforcé</li><li>Sans marque Udshed (option)</li>
 				</ul>
 				<a class="sp-btn sp-btn-contour" href="/contact">Nous contacter</a>
 			</div>
@@ -59,87 +41,53 @@
 
 <section class="sp-section ciel">
 	<div class="sp-wrap">
-		<div class="sp-centre">
+		<div class="sp-centre" data-anim="haut">
 			<span class="sp-surtitre">Modules</span>
-			<h2>Ce que chaque module apporte</h2>
+			<h2>Composez votre Udshed.</h2>
 		</div>
-		<div class="sp-tableau-defile">
-		<table class="sp-tableau">
-			<thead><tr><th scope="col">Module</th><th scope="col">Contenu</th><th scope="col">Prérequis</th></tr></thead>
-			<tbody>
-				<tr><td>Socle académique</td><td>Organisation, grilles LMD, étudiants, inscriptions et réinscriptions, notes, délibérations, actes, espaces personnels, notifications.</td><td class="oui">Toujours inclus</td></tr>
-				<tr><td>Admission</td><td>Campagnes, candidatures en ligne, concours, études de dossier, inscription des admis.</td><td>—</td></tr>
-				<tr><td>Planning</td><td>Emplois du temps, salles, événements, occupation, cahier de texte, appel en séance, planning PDF.</td><td>—</td></tr>
-				<tr><td>Finances</td><td>Frais de scolarité, échéanciers, retards, moratoires, tickets de paiement, blocage pour impayé.</td><td>—</td></tr>
-				<tr><td>Stages</td><td>Périodes de stage, fiches à signer, mémoires, soutenances.</td><td>—</td></tr>
-				<tr><td>Partenariats</td><td>Vacataires, dossier enseignant, conventions, calcul des vacations.</td><td>Planning</td></tr>
-				<tr><td>Pilotage</td><td>Tableaux de bord académiques et financiers, exports, résumés hebdomadaires.</td><td>Planning</td></tr>
-			</tbody>
-		</table>
+		<div class="sp-bento" data-cascade="70" data-anim-enfants="zoom">
+			<div class="sp-tuile large sombre" data-reflet>{{ m.icone("grille", "orange") }}<h3>Socle académique</h3><p>Toujours inclus.</p>
+				<ul class="sp-puces"><li>Grilles</li><li>Inscriptions</li><li>Notes</li><li>Actes</li></ul></div>
+			<div class="sp-tuile" data-reflet>{{ m.icone("candidature", "orange") }}<h3>Admission</h3><p>Candidatures et concours.</p></div>
+			<div class="sp-tuile" data-reflet>{{ m.icone("planning") }}<h3>Planning</h3><p>Emplois du temps, salles.</p></div>
+			<div class="sp-tuile" data-reflet>{{ m.icone("finances", "vert") }}<h3>Finances</h3><p>Frais, relances, moratoires.</p></div>
+			<div class="sp-tuile" data-reflet>{{ m.icone("stage", "orange") }}<h3>Stages</h3><p>Fiches, mémoires, soutenances.</p></div>
+			<div class="sp-tuile" data-reflet>{{ m.icone("partenariat") }}<h3>Partenariats</h3><p>Vacataires · requiert Planning.</p></div>
+			<div class="sp-tuile" data-reflet>{{ m.icone("pilotage", "vert") }}<h3>Pilotage</h3><p>Tableaux de bord · requiert Planning.</p></div>
 		</div>
 	</div>
 </section>
 
 <section class="sp-section sp-ancre" id="hebergement">
 	<div class="sp-wrap">
-		<div class="sp-centre">
+		<div class="sp-centre" data-anim="haut">
 			<span class="sp-surtitre">Hébergement</span>
-			<h2>Chez nous ou chez vous : vous choisissez</h2>
+			<h2>Chez nous ou chez vous.</h2>
 		</div>
-		<div class="sp-grille c2">
-			<div class="sp-carte">
-				{{ m.icone("nuage") }}
-				<h3>Hébergé par {{ site.raison_sociale }}</h3>
-				<p>Nous installons et exploitons votre plateforme sur une adresse dédiée (sous-domaine Udshed ou votre propre nom de domaine).</p>
-				<ul>
-					<li>Aucun serveur à gérer de votre côté</li>
-					<li>Mises à jour et sauvegardes prises en charge</li>
-					<li>Accessible partout, pour les étudiants comme pour le personnel</li>
-				</ul>
-			</div>
-			<div class="sp-carte">
-				{{ m.icone("serveur", "orange") }}
-				<h3>Sur vos serveurs</h3>
-				<p>Nous installons Udshed dans votre établissement ; vos équipes informatiques gardent la main sur l'infrastructure.</p>
-				<ul>
-					<li>Données conservées dans vos murs</li>
-					<li>Fonctionne sur votre réseau, même sans internet</li>
-					<li>Licence vérifiée sur place, renouvelable par simple clé</li>
-				</ul>
-			</div>
+		<div class="sp-bento deux" data-cascade="120">
+			<div class="sp-tuile" data-reflet>{{ m.icone("nuage") }}<h3>Hébergé par {{ site.raison_sociale }}</h3><p>Rien à gérer.</p>
+				<ul class="sp-puces"><li>Mises à jour</li><li>Sauvegardes</li><li>Votre domaine</li></ul></div>
+			<div class="sp-tuile sombre" data-reflet>{{ m.icone("serveur", "orange") }}<h3>Sur vos serveurs</h3><p>Vos données restent chez vous.</p>
+				<ul class="sp-puces"><li>Réseau local</li><li>Sans internet</li><li>Licence hors ligne</li></ul></div>
 		</div>
 	</div>
 </section>
 
-<section class="sp-section ciel">
+<section class="sp-section encre">
 	<div class="sp-wrap">
-		<div class="sp-centre">
-			<span class="sp-surtitre">Inclus dans chaque offre</span>
-			<h2>Bien plus qu'un logiciel</h2>
+		<div class="sp-centre" data-anim="haut">
+			<span class="sp-surtitre">Inclus partout</span>
+			<h2>Bien plus qu'un logiciel.</h2>
 		</div>
-		<div class="sp-grille c4">
-			<div class="sp-carte">{{ m.icone("engrenage") }}<h3>Paramétrage</h3><p>Votre organisation, vos règles de calcul et vos modèles de documents.</p></div>
-			<div class="sp-carte">{{ m.icone("import", "orange") }}<h3>Reprise des données</h3><p>Import de vos grilles, enseignants et étudiants existants.</p></div>
-			<div class="sp-carte">{{ m.icone("equipe", "vert") }}<h3>Formation</h3><p>Sessions par profil : scolarité, enseignants, direction.</p></div>
-			<div class="sp-carte">{{ m.icone("historique") }}<h3>Mises à jour</h3><p>Les nouvelles versions d'Udshed pendant toute la durée de la licence.</p></div>
-		</div>
-	</div>
-</section>
-
-<section class="sp-section">
-	<div class="sp-wrap">
-		<div class="sp-centre">
-			<span class="sp-surtitre">Comment obtenir un devis</span>
-			<h2>Trois étapes, sans engagement</h2>
-		</div>
-		<div class="sp-etapes trois">
-			<div class="sp-etape"><h3>Démonstration</h3><p>Une présentation en visioconférence sur vos propres cas.</p></div>
-			<div class="sp-etape"><h3>Proposition</h3><p>Un devis selon vos effectifs, vos modules et votre hébergement.</p></div>
-			<div class="sp-etape"><h3>Déploiement</h3><p>Un calendrier de mise en place aligné sur votre rentrée.</p></div>
+		<div class="sp-parcours" data-anim="haut">
+			<div class="pas"><h3>Paramétrage</h3><p>Vos règles</p></div>
+			<div class="pas"><h3>Reprise</h3><p>Vos données</p></div>
+			<div class="pas"><h3>Formation</h3><p>Vos équipes</p></div>
+			<div class="pas"><h3>Mises à jour</h3><p>Toute la licence</p></div>
 		</div>
 	</div>
 </section>
 
-{{ m.appel("Recevez une proposition adaptée", "Dites-nous combien d'étudiants vous accueillez et les modules qui vous intéressent : nous revenons vers vous avec une démonstration et un devis.") }}
+{{ m.appel("Recevez votre devis", "Dites-nous votre effectif et vos modules. On revient avec une démo et une proposition.") }}
 </main>
 {% endblock %}

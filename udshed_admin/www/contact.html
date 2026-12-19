@@ -14,12 +14,12 @@
 
 {% block content %}
 <main id="contenu">
-{{ m.tete_page("Contact", "Parlons de votre établissement", "Une question sur Udshed, un devis, un partenariat ou une demande d'assistance : écrivez-nous, nous répondons en général sous un jour ouvré.", fil) }}
+{{ m.tete_page("Contact", "Parlons de votre établissement.", "Réponse sous 24 h ouvrées.", fil) }}
 
 <section class="sp-section serre">
 	<div class="sp-wrap">
 		<div class="sp-formulaire-zone">
-			<div class="sp-carte-contact">
+			<div class="sp-carte-contact" data-anim="gauche">
 				<h2 style="font-size:1.4rem">Nos coordonnées</h2>
 				<ul class="sp-coordonnees">
 					<li>{{ m.icone("email") }}<div><small>E-mail</small><a href="mailto:{{ site.email_public }}">{{ site.email_public }}</a></div></li>
@@ -33,19 +33,19 @@
 					{% for nom, lien in site.reseaux %}<a href="{{ lien }}" rel="noopener" target="_blank" style="color:#fff">{{ nom }}</a>{% endfor %}
 				</div>
 				{% endif %}
-				<p style="margin:28px 0 0;font-size:.92rem">Vous souhaitez voir Udshed en action ?<br><a href="/demo" style="color:#ffd29b;font-weight:600">Demandez plutôt une démonstration →</a></p>
+				<a class="sp-btn sp-btn-primaire sp-magnetique" href="/demo" style="margin-top:28px">Plutôt une démo ? <span class="fleche" aria-hidden="true">→</span></a>
 			</div>
-			{{ m.formulaire("contact", site, "/contact") }}
+			<div data-anim="droite">{{ m.formulaire("contact", site, "/contact") }}</div>
 		</div>
 	</div>
 </section>
 
 <section class="sp-section ciel serre">
 	<div class="sp-wrap">
-		<div class="sp-grille c3">
-			<div class="sp-carte">{{ m.icone("livre") }}<h3>Questions fréquentes</h3><p>Licence, hébergement, LMD, mise en place : la réponse y est peut-être déjà.</p><a href="/faq">Consulter la FAQ →</a></div>
-			<div class="sp-carte">{{ m.icone("finances", "orange") }}<h3>Offres</h3><p>Le socle, les modules et les options d'hébergement.</p><a href="/offres">Voir les offres →</a></div>
-			<div class="sp-carte">{{ m.icone("bouclier", "vert") }}<h3>Sécurité</h3><p>Droits, traçabilité, mode hors ligne et hébergement de vos données.</p><a href="/securite">En savoir plus →</a></div>
+		<div class="sp-bento trois" data-cascade="100">
+			<div class="sp-tuile" data-reflet>{{ m.icone("livre") }}<h3>FAQ</h3><p>La réponse y est peut-être.</p><a class="couvre" href="/faq" aria-label="Questions fréquentes"></a><span class="va" aria-hidden="true">→</span></div>
+			<div class="sp-tuile" data-reflet>{{ m.icone("finances", "orange") }}<h3>Offres</h3><p>Socle, modules, hébergement.</p><a class="couvre" href="/offres" aria-label="Offres"></a><span class="va" aria-hidden="true">→</span></div>
+			<div class="sp-tuile" data-reflet>{{ m.icone("bouclier", "vert") }}<h3>Sécurité</h3><p>Droits, traces, hors ligne.</p><a class="couvre" href="/securite" aria-label="Sécurité"></a><span class="va" aria-hidden="true">→</span></div>
 		</div>
 	</div>
 </section>
